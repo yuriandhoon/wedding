@@ -27,7 +27,8 @@ button,a {
 
 button {
   font: inherit;    color: inherit;
-  cursor: pointer;
+  cursor: pointer;  -webkit-user-select: none;
+  user-select: none;
 }
 
 button:disabled {
