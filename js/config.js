@@ -25,7 +25,7 @@ const CONFIG = {
   "photos": ["Files/Gallery_01.jpg", "Files/Gallery_02.jpg", "Files/Gallery_03.jpg"], // 갤러리 사진
 
   "venue": {
-    "name": "서울대학교 호암교수회관",
+    "name": "서울대학교 호암교수회관(삼성컨벤션센터)",
     "caution": "※ '호암교수회관'은 '교수회관'과 다른 건물입니다.",
     "search": "서울대학교 삼성컨벤션센터",  
     "naverMapUrl": "https://naver.me/5Z1oCVqR",
