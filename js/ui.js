@@ -298,3 +298,41 @@
     }
   }
 })();
+
+
+// 우리의 이야기 사진 크게 보기
+(() => {
+  const { $, createPhoto } = Wedding;
+  const story = $("storyGallery");
+  const grid = $("storyGrid");
+  const dialog = $("storyDialog");
+  const large = $("storyLarge");
+  const photos = CONFIG.storyPhotos ?? [];
+
+  if (!photos.length) return;
+  story.hidden = false;
+
+  story.addEventListener("toggle", () => {
+    if (!story.open || grid.childElementCount) return;
+
+    for (const { src, alt } of photos) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", `${alt} 크게 보기`);
+      button.append(createPhoto(src, ""));
+
+      button.onclick = () => {
+        large.src = src;
+        large.alt = alt;
+        dialog.showModal();
+      };
+
+      grid.append(button);
+    }
+  });
+
+  $("storyClose").onclick = () => dialog.close();
+  dialog.onclick = (event) => {
+    if (event.target === dialog) dialog.close();
+  };
+})();
