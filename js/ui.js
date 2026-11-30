@@ -312,6 +312,34 @@
   if (!story || !photos.length) return;
   story.hidden = false;
 
+  const previous = $("storyPrevious"); const next = $("storyNext");
+  const count = $("storyCount");
+  
+  function currentStoryIndex() {
+    return Math.round(slider.scrollLeft / slider.clientWidth);
+  }
+  
+  function updateStoryNav() {
+    if (!dialog.open || !slider.clientWidth) return;
+  
+    const index = currentStoryIndex();
+    const label = `${index + 1} / ${photos.length}`;
+    if (count.textContent !== label) count.textContent = label;
+  
+    previous.disabled = index === 0;
+    next.disabled = index === photos.length - 1;
+  }
+  
+  function showStoryPhoto(index) {
+    const target = Math.max(0, Math.min(photos.length - 1, index));
+    slider.scrollLeft = slider.clientWidth * target;
+    updateStoryNav();
+  }
+  
+  previous.onclick = () => showStoryPhoto(currentStoryIndex() - 1);
+  next.onclick = () => showStoryPhoto(currentStoryIndex() + 1);
+  slider.addEventListener("scroll", updateStoryNav, { passive: true });
+    
   story.addEventListener("toggle", () => {
     if (!story.open || grid.childElementCount) return;
 
