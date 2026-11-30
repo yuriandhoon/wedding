@@ -156,11 +156,11 @@
     <!-- 복사 등의 결과를 잠깐 보여 주는 공통 안내 메시지입니다. -->
     <div class="toast" id="toast" role="status" hidden></div>
 
-  <!-- 사진 확대창 -->  
-  <div class="story-slider" id="storySlider" tabindex="0" role="region" aria-label="사진을 좌우로 넘겨 보기"></div>
-  <button type="button" class="story-close" id="storyClose" aria-label="사진 닫기">×</button>
-  <img id="storyLarge" alt="">
-  </dialog>  
-  
+  <!-- 사진 확대창 -->
+  <dialog class="story-dialog" id="storyDialog" aria-label="우리의 이야기 사진 크게 보기">
+    <button type="button" class="story-close" id="storyClose" aria-label="사진 닫기">×</button>
+    <div class="story-slider" id="storySlider" tabindex="0" role="region"
+         aria-label="사진을 좌우로 넘겨 보기"></div>
+  </dialog>
   </body>
 </html>
