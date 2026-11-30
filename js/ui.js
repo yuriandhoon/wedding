@@ -342,22 +342,26 @@
     
   story.addEventListener("toggle", () => {
     if (!story.open || grid.childElementCount) return;
-
+  
     for (const [index, src] of photos.entries()) {
       const button = document.createElement("button");
       button.type = "button";
       button.setAttribute("aria-label", `우리의 이야기 사진 ${index + 1} 크게 보기`);
       button.append(Wedding.createThumbnail(src));
-
-      const slide = createPhoto(src, "");
-      slide.draggable = false;
-      slider.append(slide);
-
+  
       button.onclick = () => {
+        // 처음 썸네일을 눌렀을 때 확대용 사진 목록을 만듭니다.
+        if (!slider.childElementCount) {
+          for (const photoSrc of photos) {
+            const slide = createPhoto(photoSrc, "");
+            slide.draggable = false; slider.append(slide);
+          }
+        }
+  
         dialog.showModal();
         showStoryPhoto(index);
       };
-
+  
       grid.append(button);
     }
   });
