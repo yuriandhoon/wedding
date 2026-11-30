@@ -140,18 +140,6 @@ p {
   font-size: 16px;   font-family: var(--serif);
 }
 
-.photo-empty .frame-label {
-  display: block;
-  font: 10px 'Noto Sans KR',serif;
-  letter-spacing: 3px;
-  margin-bottom: 16px;
-}
-
-.flower {
-  display: block;   font: 48px 'Noto Sans KR',serif;
-  color: #cfa89f;   margin-bottom: 20px;
-}
-
 .caption {
   font-family: var(--serif);
 }
