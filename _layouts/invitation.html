@@ -68,17 +68,15 @@
 
       <!-- 04. 사진 갤러리 : ui.js가 config.js의 photos 목록으로 사진 버튼을 만듭니다. -->
       <section class="gallery">
-        <h2>우리의 이야기</h2>
-        <!-- 큰 사진들을 가로로 배치할 공간입니다.-->
-        <div
-          class="gallery-frame"
-          id="galleryFrame"
-          role="region"
-          aria-label="웨딩 사진"
-          tabindex="0"
-        ></div>
-        <!-- 가로로 스크롤하는 작은 사진 목록 -->
+        <h2>갤러리</h2>
+        <div class="gallery-frame" id="galleryFrame" role="region" aria-label="웨딩 사진" tabindex="0"></div>
         <div class="gallery-grid" id="gallery" aria-label="웨딩 사진 목록"></div>
+
+        <details class="story-gallery" id="storyGallery" hidden>
+        <summary>우리의 이야기</summary>
+        <div class="gallery-frame" id="storyFrame" role="region" aria-label="우리의 이야기 사진" tabindex="0"></div>
+        <div class="gallery-grid" id="storyThumbs" aria-label="우리의 이야기 목록"></div>
+        </details>
       </section>
 
       <!-- 05. 오시는 길 : 예식장·교통 안내는 config.js의 venue에서 수정합니다. -->
