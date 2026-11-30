@@ -105,9 +105,9 @@ p {
 }
 
 .hero .caption { 
-  margin: 0; line-height: 1.9;
-  word-break: keep-all;
-  font-weight: 500;
+  font-size: 20px; font-weight: 500;
+  margin: 0;     line-height: 1.9;
+  word-break:    keep-all;
 }
 
 /* 각 이름이 중간에서 줄바꿈되지 않도록 합니다. */
