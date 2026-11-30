@@ -556,3 +556,63 @@ p {
 }
 
 
+.story-gallery { margin-top: 18px; }
+
+.story-gallery summary {
+  display: inline-block;
+  padding: 7px 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.story-grid button {
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.story-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.story-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  max-width: 94vw;
+  background: transparent;
+}
+
+.story-dialog::backdrop { background: rgb(0 0 0 / 82%); }
+
+.story-dialog img {
+  display: block;
+  max-width: 94vw;
+  max-height: 85dvh;
+  object-fit: contain;
+}
+
+.story-close {
+  top: 6px;      right: 6px;
+  width: 36px;   height: 36px;
+  padding: 0;    position: absolute; 
+  border: 0;     border-radius: 50%;
+  color: white;  background: rgb(0 0 0 / 55%);
+  font: 24px sans-serif;
+}
