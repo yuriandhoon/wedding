@@ -191,7 +191,7 @@ p {
   justify-content: center;
   align-items: baseline;
   font-family: Lora, 'Noto Sans KR';
-  color: var(--pink);   gap: 0 8px;
+  color: var(--pink);   gap: 0 12px;
 }
 
 .date-display .date-part {
@@ -214,10 +214,6 @@ p {
   display: grid;
   grid-template-columns: repeat(4,1fr);
   margin: 0 8px;
-}
-
-.time:not(:last-child) {
-  border-right: 1px solid var(--line);
 }
 
 .time b {
@@ -596,26 +592,53 @@ p {
   position: fixed;
   inset: 0;
   margin: auto;
-  padding: 0;
-  border: 0;
-  max-width: 94vw;
-  background: transparent;
+  width: min(90vw, 420px);
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 16%);
+  overflow: hidden;
 }
 
-.story-dialog::backdrop { background: rgb(0 0 0 / 82%); }
+.story-dialog::backdrop {
+  background: rgb(255 255 255 / 40%);
+}
 
-.story-dialog img {
+.story-slider {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.story-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.story-slider img {
   display: block;
-  max-width: 94vw;
-  max-height: 85dvh;
+  width: 100%;
+  height: min(68dvh, 520px);
   object-fit: contain;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .story-close {
-  top: 6px;      right: 6px;
-  width: 36px;   height: 36px;
-  padding: 0;    position: absolute; 
-  border: 0;     border-radius: 50%;
-  color: white;  background: rgb(0 0 0 / 55%);
-  font: 24px sans-serif;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: #444;
+  font: 22px/1 sans-serif;
 }
