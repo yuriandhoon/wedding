@@ -187,12 +187,11 @@ p {
 }
 
 .date-display {
-  display: flex;
-  flex-wrap: wrap;
+  display: flex;    flex-wrap: wrap;
   justify-content: center;
   align-items: baseline;
-  gap: 0 8px;                  /* 2027년과 4월 등 묶음 사이 간격 */
-  font-family: Georgia, serif;
+  font-family: Lora, 'Noto Sans KR';
+  color: var(--pink);   gap: 0 8px;
 }
 
 .date-display .date-part {
