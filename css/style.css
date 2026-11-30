@@ -199,7 +199,7 @@ p {
 
 .date-display strong {
   font-size: clamp(26px, 8vw, 36px);
-  letter-spacing: 0.063em;
+  letter-spacing: 0.083em;
   font-weight: 400; 
 }
 
@@ -234,7 +234,7 @@ p {
 .countdown .time b {
   font: clamp(24px, 7.5vw, 30px)/1.15 Lora, serif;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
 }
 
 /* 08. 사진 갤러리 : 큰 사진과 스크롤 썸네일 */
@@ -551,7 +551,7 @@ p {
 
 
 .story-gallery { 
-  margin-top: 18px; 
+  margin-top: 28px; 
 }
 
 .story-gallery > summary {
@@ -563,7 +563,7 @@ p {
   border-radius: 24px;
   list-style: none;
   text-align: center;
-  font-size: 14px;
+  font-size: 16px;
   cursor: pointer;
 }
 
