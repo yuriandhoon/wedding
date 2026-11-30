@@ -188,7 +188,7 @@ p {
 
 .date-display {
   display: flex;  color: var(--pink);  
-  gap: 12px;      font-family: Lora, serif;
+  gap: 12px;      font-family: Lora, 'Noto Serif KR';
   align-items: baseline;
   justify-content: center;
 }
