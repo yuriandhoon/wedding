@@ -315,20 +315,19 @@
   story.addEventListener("toggle", () => {
     if (!story.open || grid.childElementCount) return;
 
-    for (const { src, alt } of photos) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.setAttribute("aria-label", `${alt} 크게 보기`);
-      button.append(createPhoto(src, ""));
-
-      button.onclick = () => {
-        large.src = src;
-        large.alt = alt;
-        dialog.showModal();
-      };
-
-      grid.append(button);
-    }
+  for (const [index, src] of photos.entries()) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", `우리의 이야기 사진 ${index + 1} 크게 보기`);
+    button.append(createPhoto(src, ""));
+  
+    button.onclick = () => {
+      large.src = src;
+      dialog.showModal();
+    };
+  
+    grid.append(button);
+  }
   });
 
   $("storyClose").onclick = () => dialog.close();
