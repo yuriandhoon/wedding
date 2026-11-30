@@ -199,7 +199,7 @@ p {
 }
 
 .date-display strong {
-  font-size: 44px;   font-weight: 400;
+  font-size: 40px;   font-weight: 400;
 }
 
 .date-display span {
@@ -228,7 +228,7 @@ p {
 }
 
 .time small {
-  font-family: inherit;  font-size: 13px;
+  font-family: inherit;  font-size: 15px;
   color: #776a67;        letter-spacing: 0; 
 }
 
