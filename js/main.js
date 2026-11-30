@@ -37,7 +37,7 @@ const Wedding = (() => {
   function createThumbnail(src) {
   const filename = src.split("/").pop();
   const stem = filename.replace(/\.[^.]+$/, "");
-  return createPhoto(`Files/Thumbs/${stem}.webp`, "");
+  return createPhoto(`Files/${stem}.webp`, "");
   }
 
   // 대표 사진은 첫 화면에 필요하므로 바로 읽습니다.
