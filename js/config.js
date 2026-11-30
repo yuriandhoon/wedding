@@ -31,7 +31,7 @@ const CONFIG = {
     "naverMapUrl": "https://naver.me/5Z1oCVqR",
     "kakaoMapUrl": "https://kko.to/66btxw0tF7",
     "tmapUrl": "https://tmap.life/6870b635",
-    "transport": "지하철 2호선 낙성대역 4번 출구 장블랑제리 앞\n→ 마을버스 관악02-1, 02-2 승차 → 호암교수회관 하차",
+    "transport": "지하철 2호선 낙성대역 4번 출구 장블랑제리 앞\n→ 마을버스 관악02-1, 02-2 승차\n→ 호암교수회관 하차",
     "parking": {
       "lot": "웨딩홀 앞 지상 주차장에 무료 주차 가능합니다.",
       "note": "서울대 정문이 아닌 낙성대 방향으로 진입하셔야 요금이 부과되지 않습니다.",
