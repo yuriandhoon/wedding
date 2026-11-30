@@ -578,12 +578,38 @@ p {
 
 .story-gallery { margin-top: 18px; }
 
-.story-gallery summary {
-  display: block;      width: 100%;
-  padding: 7px 20px;   box-sizing: border-box;
-  border-radius: 20px; font-size: 15px;
+.story-gallery > summary {
+  position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 42px;
   border: 1px solid var(--line);
+  border-radius: 24px;
+  list-style: none;
+  text-align: center;
+  font-size: 14px;
   cursor: pointer;
+}
+
+.story-gallery > summary::-webkit-details-marker {
+  display: none;
+}
+
+.story-gallery > summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 19px;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid #ad7386;
+  border-bottom: 1.5px solid #ad7386;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.story-gallery[open] > summary::after {
+  transform: translateY(-25%) rotate(225deg);
 }
 
 .story-grid {
@@ -612,55 +638,47 @@ p {
   position: fixed;
   inset: 0;
   margin: auto;
-  width: min(90vw, 420px);
-  padding: 8px;
+  width: min(90vw, 400px);
+  height: fit-content;
+  box-sizing: border-box;
+  padding: 0 8px 8px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: #fff;
-  box-shadow: 0 8px 28px rgb(0 0 0 / 16%);
+  box-shadow: 0 8px 24px rgb(74 45 57 / 12%);
   overflow: hidden;
 }
 
 .story-dialog::backdrop {
-  background: rgb(255 255 255 / 40%);
-}
-
-.story-slider {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.story-slider::-webkit-scrollbar {
-  display: none;
+  background: rgb(249 240 244 / 55%);
 }
 
 .story-slider img {
   display: block;
   width: 100%;
-  height: min(68dvh, 520px);
+  height: 100%;
+  min-height: 0;
   object-fit: contain;
+  border-radius: 6px;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
 
 .story-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 36px;
+  display: block;
+  width: 44px;
   height: 36px;
+  margin-left: auto;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: #fff;
-  color: #444;
-  font: 22px/1 sans-serif;
+  border: 0;
+  background: transparent;
+  color: #b0657e;
+  font: 20px/1 sans-serif;
+  cursor: pointer;
+}
+
+.story-slider::-webkit-scrollbar {
+  display: none;
 }
 
 #storyDialog:not([open]) {
