@@ -189,7 +189,7 @@ p {
   justify-content: center;
   align-items: baseline;
   font-family: Lora, 'Noto Sans KR';
-  color: var(--pink);   gap: 0 12px;
+  color: var(--pink);   gap: 0 6px;
 }
 
 .date-display .date-part {
@@ -217,7 +217,7 @@ p {
 
 .countdown .time {
   display: flex;   align-items: baseline;
-  gap: 0px;        white-space: nowrap;
+  gap: 2px;        white-space: nowrap;
 }
 
 .time small {
@@ -232,7 +232,6 @@ p {
 
 .countdown .time b {
   font: clamp(24px, 7.5vw, 30px)/1.15 Lora, serif;
-  font-variant-numeric: tabular-nums;
 }
 
 /* 08. 사진 갤러리 : 큰 사진과 스크롤 썸네일 */
