@@ -194,7 +194,7 @@ p {
 }
 
 .date-display strong {
-  font-size: 40px;   font-weight: 400;
+  font-size: 36px;   font-weight: 400;
 }
 
 .date-display span {
@@ -527,7 +527,7 @@ p {
 
 @media(max-width:350px) {
   section { padding-left: 20px; padding-right: 20px; }
-  .date-display strong { font-size: 36px; }
+  .date-display strong { font-size: 32px; }
   .hero h1 { font-size: 30px; }
 }
 
