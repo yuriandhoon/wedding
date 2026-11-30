@@ -231,11 +231,12 @@ p {
   color: #776a67;        letter-spacing: 0; 
 }
 
-.countdown .time:first-child {
-  display: flex;             align-items: baseline;
-  justify-content: center;   gap: 4px;
-  white-space: nowrap;
+.countdown .time {
+  display: flex;     justify-content: center;
+  gap: 2px;          white-space: nowrap;
+  align-items: baseline;
 }
+
 
 /* 08. 사진 갤러리 : 큰 사진과 스크롤 썸네일 */
 .gallery {
