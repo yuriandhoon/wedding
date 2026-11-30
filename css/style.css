@@ -390,8 +390,8 @@ p {
 }
 
 .account .intro {
-  font-size: 14px; line-height: 1.8;
-  color: #776a67;
+  font-size: 14px;  line-height: 1.8;
+  color: #776a67;   margin-bottom: 24px;
 }
 
 /* 신랑측·신부측 접이식 계좌 목록 */
