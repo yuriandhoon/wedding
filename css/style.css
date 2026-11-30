@@ -193,7 +193,7 @@ p {
 
 .date-display {
   display: flex;  color: var(--pink);  
-  gap: 12px;      font-family: Georgia,serif;
+  gap: 12px;      font-family: Gelasio, serif;
   align-items: baseline;
   justify-content: center;
 }
