@@ -555,6 +555,7 @@ p {
 
 .story-gallery { 
   margin-top: 28px; 
+  font-family: var(--serif);
 }
 
 .story-gallery > summary {
