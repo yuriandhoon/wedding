@@ -662,6 +662,37 @@ p {
   font: 20px/1 sans-serif;
 }
 
+.story-toolbar {
+  display: grid; align-items: center;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+}
+
+.story-nav {
+  grid-column: 2; justify-self: center;
+  display: flex; align-items: center;
+  gap: 4px; color: #946f7b;
+}
+
+.story-nav button {
+  width: 36px; height: 36px;
+  padding: 0; border: 0;
+  background: transparent; color: #b0657e;
+  font: 23px/1 sans-serif;
+}
+
+.story-nav button:disabled {
+  opacity: .35;
+}
+
+#storyCount {
+  min-width: 42px; text-align: center;
+  font-size: 13px; font-variant-numeric: tabular-nums;
+}
+
+.story-toolbar .story-close {
+  grid-column: 3;
+}
+
 .story-slider::-webkit-scrollbar {
   display: none;
 }
