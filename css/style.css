@@ -555,16 +555,11 @@ p {
 }
 
 .story-gallery > summary {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 10px 42px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  list-style: none;
-  text-align: center;
-  font-size: 16px;
-  cursor: pointer;
+  position: relative;    display: block;
+  width: 100%;           padding: 10px 42px;
+  border-radius: 24px;   border: 1px solid var(--line);
+  list-style: none;      text-align: center;
+  font-size: 16px;       cursor: pointer;
 }
 
 .story-gallery > summary::-webkit-details-marker {
@@ -572,12 +567,9 @@ p {
 }
 
 .story-gallery > summary::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 19px;
-  width: 8px;
-  height: 8px;
+  content: "";   position: absolute;
+  top: 50%;      right: 19px;
+  width: 8px;    height: 8px;
   border-right: 1.5px solid #ad7386;
   border-bottom: 1.5px solid #ad7386;
   transform: translateY(-70%) rotate(45deg);
@@ -595,31 +587,23 @@ p {
 }
 
 .story-grid button {
-  padding: 0;
-  border: 0;
+  padding: 0;   border: 0;
   border-radius: 6px;
   overflow: hidden;
   background: transparent;
 }
 
 .story-grid img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
+  display: block;   width: 100%;
+  aspect-ratio: 1;  object-fit: cover;
 }
 
 .story-dialog {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  width: min(90vw, 400px);
-  height: fit-content;
-  padding: 0 8px 8px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 8px 24px rgb(74 45 57 / 12%);
+  position: fixed;      inset: 0;
+  margin: auto;         width: min(90vw, 400px);
+  height: fit-content;  padding: 0 8px 8px;
+  border-radius: 12px;  border: 1px solid var(--line);
+  background: #fff;     box-shadow: 0 8px 24px rgb(74 45 57 / 12%);
   overflow: hidden;
 }
 
@@ -628,25 +612,20 @@ p {
 }
 
 .story-slider {
-  display: grid;
-  grid-auto-flow: column;
+  display: grid;     grid-auto-flow: column;
+  overflow-x: auto;  overflow-y: hidden;
   grid-auto-columns: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  aspect-ratio: 5 / 6;
-  max-height: 68dvh;
+  aspect-ratio: 5/6;  max-height: 68dvh;
   grid-template-rows: minmax(0, 1fr);
 }
 
 .story-slider img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: contain;
+  display: block;   
+  width: 100%;    height: 100%;
+  min-height: 0;  object-fit: contain;
   border-radius: 6px;
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -654,14 +633,10 @@ p {
 
 .story-close {
   display: block;
-  width: 44px;
-  height: 36px;
-  margin-left: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #b0657e;
-  font: 20px/1 sans-serif;
+  width: 44px;        height: 36px;
+  margin-left: auto;  padding: 0;      
+  border: 0;          background: transparent;
+  color: #b0657e;     font: 20px/1 sans-serif;
 }
 
 .story-toolbar {
