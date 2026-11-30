@@ -642,3 +642,7 @@ p {
   color: #444;
   font: 22px/1 sans-serif;
 }
+
+#storyDialog:not([open]) {
+  display: none;
+}
