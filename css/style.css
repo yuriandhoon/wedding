@@ -189,7 +189,7 @@ p {
   justify-content: center;
   align-items: baseline;
   font-family: Lora, 'Noto Sans KR';
-  color: var(--pink);   gap: 0 6px;
+  color: var(--pink);   gap: 0 12px;
 }
 
 .date-display .date-part {
@@ -199,7 +199,7 @@ p {
 
 .date-display strong {
   font-size: clamp(26px, 8vw, 36px);
-  letter-spacing: 0.083em;
+  letter-spacing: 0.063em;
   font-weight: 400; 
 }
 
@@ -234,7 +234,7 @@ p {
 .countdown .time b {
   font: clamp(24px, 7.5vw, 30px)/1.15 Lora, serif;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.05em;
 }
 
 /* 08. 사진 갤러리 : 큰 사진과 스크롤 썸네일 */
@@ -370,6 +370,10 @@ p {
 
 .parking-guide .parking-wrap {
   display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: .3em;
+}
+
+.parking-guide p {
+  letter-spacing: -0.02em;
 }
 
 .parking-guide .parking-wrap:last-child { margin-top: 12px; }
