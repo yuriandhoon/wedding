@@ -187,18 +187,22 @@ p {
 }
 
 .date-display {
-  display: flex;  color: var(--pink);  
-  gap: 12px;      font-family: Lora, 'Noto Serif KR';
-  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  align-items: baseline;
+  gap: 0 8px;                  /* 2027년과 4월 등 묶음 사이 간격 */
+  font-family: Georgia, serif;
+}
+
+.date-display .date-part {
+  white-space: nowrap;
+  font-size: 16px;             /* 년·월·일·오후·시 */
 }
 
 .date-display strong {
-  font-size: 32px;   font-weight: 400;
-}
-
-.date-display span {
-  font-size: 16px;
+  font-size: clamp(26px, 8vw, 36px);
+  font-weight: 400;
 }
 
 .date-sub {
