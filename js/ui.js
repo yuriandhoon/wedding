@@ -306,28 +306,32 @@
   const story = $("storyGallery");
   const grid = $("storyGrid");
   const dialog = $("storyDialog");
-  const large = $("storyLarge");
+  const slider = $("storySlider");
   const photos = CONFIG.storyPhotos ?? [];
 
-  if (!photos.length) return;
+  if (!story || !photos.length) return;
   story.hidden = false;
 
   story.addEventListener("toggle", () => {
     if (!story.open || grid.childElementCount) return;
 
-  for (const [index, src] of photos.entries()) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.setAttribute("aria-label", `우리의 이야기 사진 ${index + 1} 크게 보기`);
-    button.append(createPhoto(src, ""));
-  
-    button.onclick = () => {
-      large.src = src;
-      dialog.showModal();
-    };
-  
-    grid.append(button);
-  }
+    for (const [index, src] of photos.entries()) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", `우리의 이야기 사진 ${index + 1} 크게 보기`);
+      button.append(createPhoto(src, ""));
+
+      const slide = createPhoto(src, "");
+      slide.draggable = false;
+      slider.append(slide);
+
+      button.onclick = () => {
+        dialog.showModal();
+        slider.scrollLeft = slider.clientWidth * index;
+      };
+
+      grid.append(button);
+    }
   });
 
   $("storyClose").onclick = () => dialog.close();
