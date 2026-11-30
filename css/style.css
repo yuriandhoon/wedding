@@ -56,7 +56,7 @@ main {
 
 section {
   position: relative;
-  padding: 70px 30px;
+  padding: 64px 50px;
   text-align: center;
 }
 
@@ -234,7 +234,7 @@ p {
 
 /* 08. 사진 갤러리 : 큰 사진과 스크롤 썸네일 */
 .gallery {
-  padding: 50px 22px 50px;
+  padding: 64px 22px 50px;
 }
 
 .gallery h2 {
@@ -343,7 +343,7 @@ p {
 }
 
 .location {
-  padding-top: 60px;  padding-bottom: 40px;
+  padding-top: 64px;  padding-bottom: 50px;
 }
 
 /* 대중교통과 주차 안내는 왼쪽 정렬로 읽기 쉽게 표시합니다. */
@@ -382,7 +382,7 @@ p {
 /* 11. 마음 전하실 곳: 계좌 목록 */
 .account {
   padding-top: 64px;   background: #fff;
-  padding-bottom: 48px;
+  padding-bottom: 50px;
 }
 
 .account h2 {
