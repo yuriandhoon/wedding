@@ -199,7 +199,7 @@ p {
 
 .date-display strong {
   font-size: clamp(26px, 8vw, 36px);
-  font-weight: 400;
+  font-weight: 400; 
 }
 
 .date-sub {
@@ -232,6 +232,8 @@ p {
 
 .countdown .time b {
   font: clamp(24px, 7.5vw, 30px)/1.15 Lora, serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.113em;
 }
 
 /* 08. 사진 갤러리 : 큰 사진과 스크롤 썸네일 */
