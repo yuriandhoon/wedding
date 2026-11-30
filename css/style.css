@@ -671,3 +671,8 @@ p {
 #storyDialog:not([open]) {
   display: none;
 }
+
+html, body,
+.gallery-frame, .gallery-grid, .story-slider {
+  touch-action: pan-x pan-y;
+}
