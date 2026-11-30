@@ -688,6 +688,7 @@ p {
 #storyCount {
   min-width: 42px; text-align: center;
   font-size: 13px; font-variant-numeric: tabular-nums;
+  transform: translateY(1px);
 }
 
 .story-toolbar .story-close {
