@@ -95,7 +95,6 @@ p {
 
 .hero h1 {
   /* 이름과 &를 한 줄에 나란히 배치합니다. */
-  font-family: var(--serif);
   font-weight: 400;
   display: flex;     font-size: 34px;
   line-height: 1.55; letter-spacing: 1px;
@@ -155,7 +154,6 @@ p {
 
 .caption {
   font-family: var(--serif);
-  font-size: 16px;
 }
 
 /* 06. 초대글 */
@@ -209,7 +207,7 @@ p {
   margin: 10px 0 30px;
 }
 
-/* 카운트다운: 날짜 / 시 / 분 / 초를 같은 너비의 네 칸으로 표시합니다. */
+/* 남은 시간을 일·시·분·초 단위로 묶어 가운데 정렬 */
 .countdown {
   display: flex;
   justify-content: center;
@@ -222,11 +220,6 @@ p {
   gap: 2px;        white-space: nowrap;
 }
 
-.time b {
-  display: block;
-  font: 30px Lora,serif;
-}
-
 .time small {
   font-family: inherit;  font-size: 15px;
   color: #776a67;        letter-spacing: 0; 
@@ -237,20 +230,9 @@ p {
   padding-bottom: 44px;
 }
 
-.date .date-sub {
-  margin: 12px 0 16px;
-  color: #946f7b;
-  font-size: 14px;
-}
-
 .countdown .time b {
-  font-size: clamp(24px, 7.5vw, 30px);
-  line-height: 1.15;
+  font: clamp(24px, 7.5vw, 30px)/1.15 Lora, serif;
   font-variant-numeric: tabular-nums;
-}
-
-.countdown .time small {
-  font-size: 15px;
 }
 
 /* 08. 사진 갤러리 : 큰 사진과 스크롤 썸네일 */
@@ -273,7 +255,6 @@ p {
   overflow-x: auto; overflow-y: hidden; /* 가로 방향으로 실제 스크롤되도록 합니다. */
   scroll-snap-type: x mandatory; /* 손을 떼면 사진 위치에 맞춰 멈춥니다. */
   overscroll-behavior-x: contain; /* 갤러리 끝에서 가로 스크롤이 바깥으로 이어지는 것을 제한합니다. */
-  touch-action: auto; /* 가로·세로 터치 동작과 확대를 브라우저가 처리하게 합니다. */
   scrollbar-width: none; /* 스크롤바만 숨기고 스크롤 기능은 유지합니다. */
 }
 
@@ -292,9 +273,7 @@ p {
   aspect-ratio: 2 / 3; /* 사진을 표시하는 공간의 비율 */
   object-fit: contain; /* 원본 사진을 자르지 않고 공간 안에 표시합니다. */
   scroll-snap-align: start; scroll-snap-stop: always; /* 각 사진을 멈추는 기준점으로 사용합니다. */
-
   user-select: none;
-  touch-action: auto;
 }
 
 .gallery-grid {
@@ -321,14 +300,6 @@ p {
 .thumb img {
   display: block;  width: 100%;
   height: 100%;    object-fit: cover;
-}
-
-/* 공통 테두리 버튼: 청첩장 공유 버튼의 기본 디자인 */
-
-.outline {
-  display: block;     width: 100%;
-  padding: 10px 15px; background: transparent;
-  font-size: 12px;    border: 1px solid var(--line);
 }
 
 /* 10. 오시는 길 : 지도 버튼으로 실제 지도를 엽니다. */
@@ -539,13 +510,14 @@ p {
 }
 
 .closing-actions .outline {
-  margin: 0;              padding: 10px 6px;
-  border-color: #d6bfc7;  background: #fff9fb;
-  border-radius: 30px;    color: inherit;
-  white-space: nowrap;    display: flex;
-  align-items: center;    justify-content: center;
-  font: inherit;
+  width: 100%; margin: 0;
+  padding: 10px 6px; border: 1px solid #d6bfc7;
+  border-radius: 30px; background: #fff9fb;
+  color: inherit; font: inherit;
+  white-space: nowrap; display: flex;
+  align-items: center; justify-content: center;
 }
+
 
 /* 13. 작은 휴대폰 화면
  * 화면 너비가 350px 이하이면 좌우 여백과 큰 글자 크기를 줄입니다.
@@ -584,7 +556,6 @@ p {
   position: relative;
   display: block;
   width: 100%;
-  box-sizing: border-box;
   padding: 10px 42px;
   border: 1px solid var(--line);
   border-radius: 24px;
@@ -642,7 +613,6 @@ p {
   margin: auto;
   width: min(90vw, 400px);
   height: fit-content;
-  box-sizing: border-box;
   padding: 0 8px 8px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -690,7 +660,6 @@ p {
   background: transparent;
   color: #b0657e;
   font: 20px/1 sans-serif;
-  cursor: pointer;
 }
 
 .story-slider::-webkit-scrollbar {
