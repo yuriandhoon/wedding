@@ -45,7 +45,7 @@
     button.type = "button";
     button.className = "thumb";
     button.setAttribute( "aria-label", `웨딩 사진 ${index + 1} 보기` );
-    button.append(createPhoto(src, ""));
+    button.append(Wedding.createThumbnail(src));
 
     // 썸네일을 누르면 해당 큰 사진의 위치로 이동합니다.
     button.addEventListener("click", () => { goTo(index); });
@@ -347,7 +347,7 @@
       const button = document.createElement("button");
       button.type = "button";
       button.setAttribute("aria-label", `우리의 이야기 사진 ${index + 1} 크게 보기`);
-      button.append(createPhoto(src, ""));
+      button.append(Wedding.createThumbnail(src));
 
       const slide = createPhoto(src, "");
       slide.draggable = false;
