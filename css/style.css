@@ -315,7 +315,7 @@ p {
 }
 
 .maplinks a {
-  font-size: 13px;   background: #fff;
+  font-size: 14px;   background: #fff;
   border: 1px solid var(--line);
   padding: 10px 2px; border-radius: 3px;
 }
