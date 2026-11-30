@@ -355,7 +355,7 @@
 
       button.onclick = () => {
         dialog.showModal();
-        slider.scrollLeft = slider.clientWidth * index;
+        showStoryPhoto(index);
       };
 
       grid.append(button);
