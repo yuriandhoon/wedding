@@ -23,7 +23,7 @@ const CONFIG = {
 소중한 분들을 초대합니다.`,   // 초대글
 
   "photos": ["Files/Gallery_01.jpg", "Files/Gallery_02.jpg", "Files/Gallery_03.jpg"], // 갤러리 사진
-
+  "storyPhotos": ["Files/Story_01.jpg", "Files/Story_02.jpg"], // 우리의 이야기 사진
   "venue": {
     "name": "서울대학교 호암교수회관(삼성컨벤션센터)",
     "caution": "※ '호암교수회관'은 '교수회관'과 다른 건물입니다.",
