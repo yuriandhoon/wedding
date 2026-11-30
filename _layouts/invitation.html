@@ -73,9 +73,8 @@
         <div class="gallery-grid" id="gallery" aria-label="웨딩 사진 목록"></div>
 
         <details class="story-gallery" id="storyGallery" hidden>
-        <summary>우리의 이야기</summary>
-        <div class="gallery-frame" id="storyFrame" role="region" aria-label="우리의 이야기 사진" tabindex="0"></div>
-        <div class="gallery-grid" id="storyThumbs" aria-label="우리의 이야기 목록"></div>
+          <summary>우리의 이야기</summary>
+          <div class="story-grid" id="storyGrid"></div>
         </details>
       </section>
 
@@ -153,5 +152,12 @@
 
     <!-- 복사 등의 결과를 잠깐 보여 주는 공통 안내 메시지입니다. -->
     <div class="toast" id="toast" role="status" hidden></div>
+
+  <!-- 사진 확대창 -->  
+  <dialog class="story-dialog" id="storyDialog" aria-label="우리의 이야기 사진 크게 보기">
+  <button type="button" class="story-close" id="storyClose" aria-label="사진 닫기">×</button>
+  <img id="storyLarge" alt="">
+  </dialog>  
+  
   </body>
 </html>
