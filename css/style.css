@@ -346,6 +346,12 @@ p {
   padding-top: 64px;  padding-bottom: 50px;
 }
 
+.location [data-bind="venue.caution"] {
+  font-size: 15px;
+  font-weight: 300;
+  color: #554946;
+}
+
 /* 대중교통과 주차 안내는 왼쪽 정렬로 읽기 쉽게 표시합니다. */
 .transport {
   text-align: left;
