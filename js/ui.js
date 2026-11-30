@@ -371,3 +371,12 @@
     if (event.target === dialog) dialog.close();
   };
 })();
+
+
+function preventPinchZoom(event) {
+  if (event.touches.length > 1 && event.cancelable) event.preventDefault();
+}
+
+const pinchOptions = { passive: false, capture: true };
+document.addEventListener("touchstart", preventPinchZoom, pinchOptions);
+document.addEventListener("touchmove", preventPinchZoom, pinchOptions);
