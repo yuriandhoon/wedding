@@ -22,7 +22,9 @@ const CONFIG = {
 저희가 첫걸음을 내딛는 기쁜 날,
 소중한 분들을 초대합니다.`,   // 초대글
 
-  "photos": ["Files/Gallery_01.jpg", "Files/Gallery_02.jpg", "Files/Gallery_03.jpg"], // 갤러리 사진
+  "photos": ["Files/Pictures/Gallery_01.jpg", "Files/Pictures/Gallery_02.jpg", "Files/Pictures/Gallery_03.jpg",
+             "Files/Pictures/Gallery_04.jpg", "Files/Pictures/Gallery_05.jpg", "Files/Pictures/Gallery_06.jpg",
+             "Files/Pictures/Gallery_07.jpg", "Files/Pictures/Gallery_08.jpg", "Files/Pictures/Gallery_09.jpg"], // 갤러리 사진
   "storyPhotos": ["Files/Story_01.jpg", "Files/Story_02.jpg"], // 우리의 이야기 사진
   "venue": {
     "name": "서울대학교 호암교수회관(삼성컨벤션센터)",
