@@ -538,7 +538,7 @@ p {
 }
 
 .story-gallery { 
-  margin-top: 28px;
+  margin-top: 28px;  overflow: hidden;
 }
 
 .story-gallery > summary {
@@ -563,8 +563,14 @@ p {
   transform: translateY(-70%) rotate(45deg);
 }
 
-.story-gallery[open] > summary::after {
+.story-gallery.is-expanded > summary::after {
   transform: translateY(-25%) rotate(225deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-gallery > summary::after {
+    transition: transform 0.28s ease;
+  }
 }
 
 .story-grid {
