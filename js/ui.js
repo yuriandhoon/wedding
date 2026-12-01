@@ -165,7 +165,7 @@
   }
 
   // 계좌 목록을 부드럽게 펼치고 접습니다.
-  for (const group of document.querySelectorAll(".account-group")) {
+  for (const group of document.querySelectorAll(".account-group, #storyGallery")) {
     const summary = group.querySelector("summary");
 
     const reducedMotion = window.matchMedia(
@@ -192,7 +192,8 @@
 
       expanded = !expanded;
       group.classList.toggle("is-expanded", expanded);
-
+      if (expanded) group.dispatchEvent(new Event("details:opening"));
+      
       // '동작 줄이기' 설정에서는 즉시 열고 닫습니다.
       if (reducedMotion.matches || !group.animate) {
         group.open = expanded;
@@ -340,8 +341,8 @@
   next.onclick = () => showStoryPhoto(currentStoryIndex() + 1);
   slider.addEventListener("scroll", updateStoryNav, { passive: true });
     
-  story.addEventListener("toggle", () => {
-    if (!story.open || grid.childElementCount) return;
+  story.addEventListener("details:opening", () => {
+    if (grid.childElementCount) return;
   
     for (const [index, src] of photos.entries()) {
       const button = document.createElement("button");
