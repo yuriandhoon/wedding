@@ -8,7 +8,7 @@ const CONFIG = {
   "groom": {"name": "최지훈"},
   "bride": {"name": "정유리"},
   "dateISO": "2027-04-18T15:00:00+09:00", // 예식 날짜와 시간
-  "coverPhoto": "Files/Main_Picture.jpg", // 대표 사진
+  "coverPhoto": "Files/Pictures/Main_Picture.jpg", // 대표 사진
   "invitation": `결혼합니다.
 
 최진오·배순득의 아들 최지훈, 정영균·김명숙의 딸 정유리
