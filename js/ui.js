@@ -209,7 +209,7 @@
 
       const nextAnimation = group.animate(
         [ { height: startHeight + "px" }, { height: endHeight + "px" } ],
-        { duration: 600, easing: "cubic-bezier(.25, .8, .25, 1)", fill: "both" }
+        { duration: 800, easing: "cubic-bezier(.25, .8, .25, 1)", fill: "both" }
       );
 
       animation = nextAnimation;
