@@ -471,7 +471,7 @@ p {
 
 /* 12. 마지막 감사 인사와 공유 버튼 */
 .closing {
-  padding: 65px 28px;
+  padding: 65px 28px 75px;
   background: #f3dce4;
   color: #49363d;
 }
