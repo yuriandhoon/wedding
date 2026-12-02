@@ -137,7 +137,8 @@
         </p>
       
         <div class="closing-actions">
-          <a href="./wedding.ics" class="outline" id="addCalendar" type="text/calendar">일정 추가하기</a>
+          <a href="{% if first_role == 'groom' %}./wedding_jihoon.ics{% else %}./wedding_yuri.ics{% endif %}" 
+            class="outline" id="addCalendar" type="text/calendar">일정 추가하기</a>
           <button class="outline" id="share" type="button">청첩장 공유하기</button>
         </div>
       
