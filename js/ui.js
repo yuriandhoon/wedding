@@ -332,13 +332,26 @@
   }
   
   function showStoryPhoto(index) {
-    const target = Math.max(0, Math.min(photos.length - 1, index));
-    slider.scrollLeft = slider.clientWidth * target;
+    const target = Math.max(0, Math.min(index, photos.length - 1));
+    slider.scrollTo({ left: slider.clientWidth * target, behavior: "instant" });
     updateStoryNav();
   }
+
+  function moveStoryPhoto(step) {
+    showStoryPhoto(currentStoryIndex() + step);
+  }
+
+  previous.onclick = () => moveStoryPhoto(-1);
+  next.onclick = () => moveStoryPhoto(1);
+
+  document.addEventListener("keydown", (event) => {
+    if (!dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+    event.preventDefault();
+    moveStoryPhoto(event.key === "ArrowLeft" ? -1 : 1);
+  });
   
-  previous.onclick = () => showStoryPhoto(currentStoryIndex() - 1);
-  next.onclick = () => showStoryPhoto(currentStoryIndex() + 1);
   slider.addEventListener("scroll", updateStoryNav, { passive: true });
     
   story.addEventListener("details:opening", () => {
