@@ -118,7 +118,7 @@
           {% assign person = site.people[role] %}
           <details class="account-group">
             <summary>{{ person.label | escape }}</summary>
-            <div class="account-list" id="{{ role }}Accounts"></div>
+            <div id="{{ role }}Accounts"></div>
           </details>
         {% endfor %}
       </section>
@@ -151,7 +151,7 @@
       
         <div class="closing-actions">
           <a href="{% if first_role == 'groom' %}./wedding_jihoon.ics{% else %}./wedding_yuri.ics{% endif %}" 
-            class="outline" id="addCalendar" type="text/calendar">일정 추가하기</a>
+            class="outline" type="text/calendar">일정 추가하기</a>
           <button class="outline" id="share" type="button">청첩장 공유하기</button>
         </div>
       
