@@ -57,7 +57,7 @@ const Wedding = (() => {
     toast.textContent = message;
     toast.classList.add('is-visible');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3000);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2000);
   }
 
   // 문자열을 복사하는 공통 함수입니다.
