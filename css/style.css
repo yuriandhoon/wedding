@@ -85,15 +85,15 @@ p {
 
 /* 첫 화면의 '결혼합니다!'에만 적용합니다. */
 .hero-title-image {
-  display: block;          width: min(76%, 360px);
+  display: block;          width: min(76%, 440px);
   aspect-ratio: 5 / 1;     object-fit: cover;
-  height: auto;            margin: 0 auto 30px;
+  height: auto;            margin: 0 auto 20px;
 }
 
 .hero h1 {
   /* 이름과 &를 한 줄에 나란히 배치합니다. */
   font-weight: 400;
-  font-size: 34px;
+  font-size: 32px;
   line-height: 1.55; letter-spacing: 1px;
   gap: 12px;         margin: 20px 0 15px;            
 }
