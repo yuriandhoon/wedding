@@ -383,11 +383,3 @@
 })();
 
 
-// 두 손가락으로 벌릴 때 페이지가 확대되는 동작을 막습니다.
-function preventPagePinch(event) {
-  if (event.touches.length > 1 && event.cancelable) event.preventDefault();
-}
-
-const pinchOptions = { passive: false, capture: true };
-document.addEventListener("touchstart", preventPagePinch, pinchOptions);
-document.addEventListener("touchmove", preventPagePinch, pinchOptions);
