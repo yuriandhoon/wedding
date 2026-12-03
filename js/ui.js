@@ -177,7 +177,10 @@
 
     summary.addEventListener("click", (event) => {
       event.preventDefault();
-      if (group.hasAttribute("data-locked")) return;
+      if (group.hasAttribute("data-locked")) {
+        alert(`${summary.textContent.trim()} 청첩장을 확인하세요.`);
+        return;
+      }
 
       // 움직이는 도중 다시 눌러도 현재 높이에서 이어집니다.
       const startHeight = group.getBoundingClientRect().height;
