@@ -121,6 +121,7 @@
   // config.js의 신랑측·신부측 계좌를 각각 해당 목록에 넣습니다.
   for (const side of ["groom", "bride"]) {
     const list = document.getElementById(`${side}Accounts`);
+    if (!list) continue;
     
     for (const item of CONFIG.accounts[side] || []) {
       const row = document.createElement("div");
