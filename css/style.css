@@ -118,7 +118,8 @@ p {
   aspect-ratio: 4/5;
   border-radius: 120px 120px 10px 10px;
   overflow: hidden;      position: relative;
-  background: #f6eee9;   margin-bottom: 30px;
+  background: #f6eee9;   
+  margin: 0px 5px 30px;
   display: flex;         align-items: center;
   justify-content: center;
 }
