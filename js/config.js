@@ -5,8 +5,6 @@
  */
 
 const CONFIG = {
-  "groom": {"name": "최지훈"},
-  "bride": {"name": "정유리"},
   "dateISO": "2027-04-18T15:00:00+09:00", // 예식 날짜와 시간
   "coverPhoto": "Files/Pictures/Main_Picture.jpg", // 대표 사진
   "invitation": `결혼합니다.
@@ -55,6 +53,5 @@ const CONFIG = {
       {"role": "아버지", "holder": "정영균", "bank": "국민은행", "number": "034-24-0263-413"},
       {"role": "어머니", "holder": "김명숙", "bank": "국민은행", "number": "034-24-0263-421"}
     ]
-  },  // 마음 전하실 곳
-  "firebase": { }  // 방명록
+  }  // 마음 전하실 곳
 };  
