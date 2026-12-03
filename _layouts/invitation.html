@@ -33,8 +33,7 @@
     <meta property="og:url" content="{{ page.url | absolute_url }}">
       
     <!-- 디자인 파일: 기본 화면 → 애니메이션 순서로 읽습니다. -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400&amp;display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400&amp;family=Noto+Serif+KR:wght@400&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/effects.css">
 
@@ -91,7 +90,7 @@
         <p class="venue">서울시 관악구 관악로 1</p>
         <p class="venue" data-bind="venue.name"></p>
         <p data-bind="venue.caution"></p>
-        <img class="map-illustration" src="Files/Map.jpg" alt="호암교수회관 지도">
+        <img class="map-illustration" src="Files/Map.jpg" alt="호암교수회관 지도" width="1447" height="880" loading="lazy">
         <div class="maplinks" id="mapLinks" hidden></div>
         <div class="transport">
           <article>
