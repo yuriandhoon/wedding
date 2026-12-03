@@ -88,12 +88,13 @@ const Wedding = (() => {
       $('seconds').textContent = String(seconds % 60).padStart(2, '0');
       if (wedding <= Date.now()) {
         $('dateSub').textContent = '함께해 주셔서 감사합니다';
+        clearInterval(timer);
       }
     }
 
     // 첫 화면에서 즉시 한 번 계산하고, 이후에는 1초마다 갱신합니다.
+    const timer = setInterval(tick, 1000); 
     tick();
-    setInterval(tick, 1000);
   } else {
     $('dateSub').textContent = '예식 날짜를 입력하면 카운트다운이 시작됩니다.';
   }
