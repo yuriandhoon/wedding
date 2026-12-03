@@ -117,13 +117,11 @@
           <summary>{{ first.label | escape }}</summary>
           <div id="{{ first_role }}Accounts"></div>
         </details>
-        {% for role in account_order %}
-          {% assign person = site.people[role] %}
-          <details class="account-group">
-            <summary>{{ person.label | escape }}</summary>
-            <div id="{{ role }}Accounts"></div>
-          </details>
-        {% endfor %}
+        
+        <details class="account-group" data-locked>
+          <summary aria-disabled="true">{{ second.label | escape }}</summary>
+          <div id="{{ second_role }}Accounts"></div>
+        </details>
       </section>
 
       <!-- 03. 예식 날짜 : 숫자는 main.js가 자동으로 채웁니다. -->
