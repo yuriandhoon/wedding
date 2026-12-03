@@ -119,7 +119,7 @@ p {
   border-radius: 120px 120px 10px 10px;
   overflow: hidden;      position: relative;
   background: #f6eee9;   
-  margin: 0px 8px 25px;
+  margin: 0px 7px 25px;
   display: flex;         align-items: center;
   justify-content: center;
 }
