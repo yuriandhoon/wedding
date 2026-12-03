@@ -4,7 +4,7 @@
 
 /* 01. 공통 색상과 글꼴 : 전체 분위기를 바꾸려면 이 색상부터 수정하세요. var(--pink)는 아래 --pink 값을 사용합니다.*/
 :root {
-  --ink: #625653;  --muted: #9f8b88;
+  --ink: #625653;  
   --pink: #dc97aa; --pale: #fcf3f6;
   --line: #eadbdd; --serif: 'Noto Serif KR', 'Batang', serif;
 }
@@ -97,11 +97,9 @@ p {
 .hero h1 {
   /* 이름과 &를 한 줄에 나란히 배치합니다. */
   font-weight: 400;
-  display: flex;     font-size: 34px;
+  font-size: 34px;
   line-height: 1.55; letter-spacing: 1px;
   gap: 12px;         margin: 20px 0 30px;            
-  justify-content: center;
-  align-items: center;
 }
 
 .hero .caption { 
@@ -672,9 +670,4 @@ p {
 
 #storyDialog:not([open]) {
   display: none;
-}
-
-html, body,
-.gallery-frame, .gallery-grid, .story-slider {
-  touch-action: pan-x pan-y;
 }
