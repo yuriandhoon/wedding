@@ -53,10 +53,11 @@ const Wedding = (() => {
 
   // 아래쪽 안내 메시지를 3초 동안 보여 줍니다. 연속 호출 시 이전 타이머를 취소합니다.
   function notify(message) {
-    $('toast').textContent = message;
-    $('toast').hidden = false;
+    const toast = $('toast');
+    toast.textContent = message;
+    toast.classList.add('is-visible');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3000);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3000);
   }
 
   // 문자열을 복사하는 공통 함수입니다.
