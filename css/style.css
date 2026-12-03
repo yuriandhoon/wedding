@@ -384,7 +384,7 @@ p {
 .account-group + .account-group { margin-top: 28px; }
 
 .account-group summary {
-  padding: 12px 16px; padding-right: 44px;
+  padding: 12px 44px 12px 16px;
   list-style: none;   cursor: pointer;
   color: #ae7487;     font-family: var(--serif);
   font-size: 16px;    position: relative;
@@ -501,7 +501,7 @@ p {
  */
 
 @media(max-width:350px) {
-  section { padding-left: 20px; padding-right: 20px; }
+  section, .hero, .gallery, .closing { padding-inline: 20px; }
   .date-display strong { font-size: 27px; }
   .hero h1 { font-size: 30px; }
 }
