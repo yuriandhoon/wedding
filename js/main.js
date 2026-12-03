@@ -99,7 +99,8 @@ const Wedding = (() => {
   }
 
   // 04. 지도 연결
-  if (CONFIG.venue.search || CONFIG.venue.naverMapUrl) {
+  const venue = CONFIG.venue;
+  if (venue.search || venue.naverMapUrl || venue.kakaoMapUrl || venue.tmapUrl) {
     // 한글과 공백을 URL에 넣을 수 있는 형태로 바꿉니다.
     const query = encodeURIComponent(CONFIG.venue.search || CONFIG.venue.name);
     $('mapLinks').hidden = false;
@@ -116,6 +117,7 @@ const Wedding = (() => {
       ];
 
     for (const [label, url] of links) {
+      if (!url) continue;
       const link = document.createElement('a');
       link.textContent = label;
       link.href = url;
