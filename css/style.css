@@ -87,7 +87,7 @@ p {
 .hero-title-image {
   display: block;          width: min(64%, 260px);
   aspect-ratio: 5 / 1;     object-fit: cover;
-  height: auto;            margin: 25px auto 30px;
+  height: auto;            margin: 30px auto 30px;
 }
 
 .hero h1 {
