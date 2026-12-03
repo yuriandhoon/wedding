@@ -41,7 +41,6 @@ const Wedding = (() => {
   }
 
   // 대표 사진은 첫 화면에 필요하므로 바로 읽습니다.
-  // 파일 경로가 잘못되면 원래의 사진 안내 문구를 그대로 남깁니다.
   if (CONFIG.coverPhoto) {
     const image = new Image();
     image.alt = '신랑 신부의 웨딩 사진';
@@ -62,7 +61,6 @@ const Wedding = (() => {
 
   // 문자열을 복사하는 공통 함수입니다.
   // 권한이나 브라우저 제한 때문에 실패하면 직접 복사할 수 있는 창을 엽니다.
-  // 계좌번호 복사는 팝업 안의 전용 처리(accounts.js)를 사용합니다.
   async function copy(text) {
     try {
       await navigator.clipboard.writeText(text);
