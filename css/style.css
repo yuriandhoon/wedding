@@ -200,7 +200,7 @@ p {
 }
 
 .time small {
-  font-family: inherit;  font-size: 15px;
+  font-family: inherit;  font-size: 16px;
   color: #776a67;        letter-spacing: 0; 
 }
 
@@ -210,7 +210,7 @@ p {
 }
 
 .countdown .time b {
-  font: clamp(24px, 7.5vw, 30px)/1.15 Lora, serif;
+  font: clamp(26px, 8vw, 36px)/1.15 Lora, serif;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.08em;
 }
