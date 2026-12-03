@@ -1,5 +1,5 @@
 /* effects.css — 벚꽃과 등장 애니메이션
- * 움직임을 시작하고 관리하는 코드: js/effects.js
+ * 움직임을 시작하고 관리하는 코드: js/ui.js
  * 이 파일을 CSS 중 마지막에 읽어 움직임 줄이기 설정이 우선 적용되게 합니다.
  */
 
@@ -20,7 +20,7 @@
 }
 
 /* 02. 꽃잎 하나의 크기와 낙하
- * --left, --size, --duration 등의 값은 js/effects.js에서 넣습니다. */
+ * --left, --size, --duration 등의 값은 js/ui.js에서 넣습니다. */
 
 .petal {
   position: absolute;   top: -30px;
@@ -60,25 +60,20 @@
 }
 
 /* 03. 구역 내용이 처음 화면에 들어올 때의 등장 효과
- * JS가 실행될 때만 reveal을 붙입니다. JS가 꺼져 있어도 내용은 읽을 수 있습니다.
- * 24px는 떠오르는 거리, .85s는 걸리는 시간입니다.
- */
-
 .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity .85s ease,transform .85s cubic-bezier(.2,.65,.3,1);
 }
 
-/* 한 번 표시되면 이 상태를 유지합니다. 재등장 여부는 js/effects.js에서 결정합니다. */
+/* 한 번 표시되면 이 상태를 유지합니다. 재등장 여부는 js/ui.js에서 결정합니다. */
 
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* 05. 휴대폰이나 컴퓨터의 “동작 줄이기” 설정 존중 : 이 설정을 켠 방문자에게는 꽃잎과 등장 동작을 생략하고 내용을 바로 보여 줍니다. */
-/* 기기의 '동작 줄이기' 설정이 켜져 있으면 효과를 생략합니다. */
+/* 05. 휴대폰이나 컴퓨터의 동작 줄이기 설정 존중 : 이 설정을 켠 방문자에게는 꽃잎과 등장 동작을 생략하고 내용을 바로 보여 줍니다. */
 @media (prefers-reduced-motion: reduce) {
   /* 꽃잎 전체를 감싸는 공간을 숨깁니다. */
   .petals {
