@@ -72,10 +72,6 @@ h2 {
   font-weight: 400;  font-family: var(--serif);
 }
 
-h3 {
-  font-weight: 400;  font-family: var(--serif);
-}
-
 p {
   margin: 0 0 14px;
 }
@@ -354,7 +350,7 @@ p {
   display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: .3em;
 }
 
-.transport p, .parking-guide p {
+.transport p {
   letter-spacing: -0.01em;
 }
 
