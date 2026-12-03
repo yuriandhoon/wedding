@@ -178,7 +178,7 @@
     summary.addEventListener("click", (event) => {
       event.preventDefault();
       if (group.hasAttribute("data-locked")) {
-        Wedding.notify(`${summary.textContent.trim()} 청첩장을 확인하세요.`);
+        Wedding.notify(`${summary.textContent.trim()} 청첩장을 확인해 주세요.`);
         return;
       }
 
