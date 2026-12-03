@@ -9,6 +9,18 @@
     <meta charset="utf-8">
     <base href="{{ '/' | relative_url }}">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+    <style>html, body, body * { touch-action: pan-x pan-y; }</style>
+    <script>
+      function preventPagePinch(event) {
+        if (event.touches.length > 1 && event.cancelable) event.preventDefault();
+      }
+    
+      const pinchOptions = { passive: false, capture: true };
+      document.addEventListener("touchstart", preventPagePinch, pinchOptions);
+      document.addEventListener("touchmove", preventPagePinch, pinchOptions);
+    </script>
+    
     <meta name="theme-color" content="#fcf4f6">
     <meta name="description" content="우리 결혼합니다!">
     <meta name="robots" content="noindex, noimageindex">
