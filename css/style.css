@@ -87,19 +87,19 @@ p {
 .hero-title-image {
   display: block;          width: min(60%, 240px);
   aspect-ratio: 5 / 1;     object-fit: cover;
-  height: auto;            margin: 20px auto 30px;
+  height: auto;            margin: 25px auto 30px;
 }
 
 .hero h1 {
   /* 이름과 &를 한 줄에 나란히 배치합니다. */
   font-weight: 400;  font-size: 32px;
   line-height: 1.55; letter-spacing: 1px;
-  gap: 12px;         margin: 20px 0 15px;            
+  gap: 12px;         margin: 20px 0 20px;            
 }
 
 .hero .caption { 
   font-size: 18px; font-weight: 500;
-  margin: 0;     line-height: 1.85;
+  margin: 0;     line-height: 1.8;
   word-break:    keep-all;
 }
 
