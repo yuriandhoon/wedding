@@ -175,8 +175,8 @@
     group.classList.toggle("is-expanded", expanded);
 
     summary.addEventListener("click", (event) => {
-      // 브라우저가 즉시 열고 닫는 기본 동작을 막습니다.
       event.preventDefault();
+      if (group.hasAttribute("data-locked")) return;
 
       // 움직이는 도중 다시 눌러도 현재 높이에서 이어집니다.
       const startHeight = group.getBoundingClientRect().height;
