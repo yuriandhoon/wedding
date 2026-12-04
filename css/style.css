@@ -510,7 +510,7 @@ p {
 
 /* 잠깐 나타나는 안내 메시지 : 주소 복사 등의 결과를 화면 아래에 보여 줍니다. */
 .toast {
-  position: fixed;     font-size: 12px;
+  position: fixed;     font-size: 13px;
   bottom: 80px;        left: 50%;
   background: #625653; color: #fff;
   padding: 12px 22px;   border-radius: 30px;
