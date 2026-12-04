@@ -382,4 +382,15 @@
   };
 })();
 
+// js/ui.js 맨 아래에 추가합니다. 기존 .guestbook iframe의 480px은 초기 높이입니다.
+window.addEventListener('message', event => {
+  const fromGoogle = /^https:\/\/(?:[a-z0-9-]+-)?script\.googleusercontent\.com$/.test(event.origin);
+  if (!fromGoogle && event.origin !== 'https://script.google.com') return;
+  if (event.data?.type !== 'wedding-guestbook-height') return;
 
+  const frame = document.querySelector('.guestbook iframe');
+  const height = event.data.height;
+  if (frame && Number.isInteger(height) && height > 0 && height <= 100000) {
+    frame.style.height = (height + 4) + 'px';
+  }
+});
