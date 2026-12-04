@@ -519,6 +519,8 @@ p {
   transform: translateX(-50%);
   opacity: 0;          pointer-events: none;
   transition: opacity .4s ease;
+  width: max-content;  box-sizing: border-box;
+  word-break: keep-all;
 }
 
 .toast.is-visible {
