@@ -115,7 +115,7 @@ p {
 }
 
 .cover {
-  aspect-ratio: 40/56;
+  aspect-ratio: 40/55;
   border-radius: 120px 120px 10px 10px;
   overflow: hidden;      position: relative;
   background: #f6eee9;   
