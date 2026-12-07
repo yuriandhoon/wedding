@@ -34,7 +34,7 @@
       padding: 0 10px; margin: auto;
       box-sizing: border-box; position: fixed;
       inset: 0; border-radius: 14px;
-      max-width: 94vw; max-height: 96dvh;
+      max-width: 94vw; max-height: 192dvh;
       width: min(94vw, 782px, calc((94dvh - 100px) * var(--ratio) + 22px));
       background: white; color: #625653;
       border: 1px solid var(--line, #eadbdd);
@@ -139,7 +139,7 @@
   const percent = dialog.querySelector('output');
 
   // 04. 최대 확대 배율 및 클릭당 확대 배율
-  const maxZoom = 4, step = 0.5;
+  const maxZoom = 2, step = 0.5;
   let zoom = 1, drag = null;
 
   // 현재 보고 있는 지점을 중심으로 확대 및 축소
