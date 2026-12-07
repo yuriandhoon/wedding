@@ -34,8 +34,8 @@
       padding: 0 10px; margin: auto;
       box-sizing: border-box; position: fixed;
       inset: 0; border-radius: 14px;
-      max-width: 94vw; max-height: 192dvh;
-      width: min(94vw, 782px, calc((94dvh - 100px) * var(--ratio) + 22px));
+      max-width: 94vw; max-height: 96dvh;
+      width: min(94vw, 782px);
       background: white; color: #625653;
       border: 1px solid var(--line, #eadbdd);
       box-shadow: 0 8px 30px #4a2d3926;
@@ -66,7 +66,8 @@
 
     /* 확대된 약도 표시 영역 */
     #venueMapDialog .vm-view {
-      width: 100%; aspect-ratio: var(--ratio);
+      width: 100%; height: min(60dvh, 560px);
+      display: flex; flex-direction: column;
       overflow: auto; overscroll-behavior: contain;
       scrollbar-width: none; touch-action: pan-x pan-y;
       user-select: none; -webkit-user-select: none;
@@ -79,7 +80,7 @@
 
     #venueMapDialog img {
       display: block; max-width: none;
-      height: auto;
+      height: auto; flex: none; margin: auto 0;
     }
 
     /* 오른쪽 하단 확대 및 축소 버튼 */
@@ -161,8 +162,6 @@
   // 05. 팝업 열기
   open.onclick = () => {
     if (!map.naturalWidth) return;
-
-    dialog.style.setProperty('--ratio', map.naturalWidth / map.naturalHeight);
     photo.src = map.currentSrc || map.src;
 
     dialog.showModal(); setZoom(1);
