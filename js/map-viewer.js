@@ -52,7 +52,7 @@
 
     /* 약도 표시 영역 */
     .vm-view {
-      width: 100%; max-height: 75dvh;
+      width: 100%; max-height: 70dvh;
       overflow: auto; scrollbar-width: none;
       overscroll-behavior: contain; cursor: grab;
       border-radius: 6px; user-select: none;
