@@ -45,6 +45,7 @@
     <script src="js/config.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/ui.js" defer></script>
+    <script src="js/map-viewer.js" defer></script>
   </head>
   <body>
     <!--화면의 순서와 틀-->
@@ -91,9 +92,7 @@
         <p class="venue">서울시 관악구 관악로 1</p>
         <p class="venue" data-bind="venue.name"></p>
         <p data-bind="venue.caution"></p>
-        <a href="Files/Map.jpg" target="_blank" rel="noopener" class="map-zoom">
-          <img class="map-illustration" src="Files/Map.jpg" alt="호암교수회관 지도 크게 보기">
-        </a>
+        <img class="map-illustration" src="Files/Map.jpg" alt="호암교수회관 지도">  
         <div class="maplinks" id="mapLinks" hidden></div>
         <div class="transport">
           <article>
