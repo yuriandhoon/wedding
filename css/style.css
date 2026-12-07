@@ -294,6 +294,10 @@ p {
   margin-bottom: 5px;
 }
 
+.map-zoom {
+  display: block;  cursor: zoom-in;
+}
+
 .map-illustration {
   display: block;  width: 100%;
   height: auto;    margin: 28px 0 18px;
