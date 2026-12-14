@@ -1,7 +1,3 @@
-/* 기존 '우리들의 이야기' 버튼 */
-.story-gallery > summary:active { background: #f8e7ed; }
-.story-gallery > summary:focus-visible { outline: 2px solid #b2687e; outline-offset: -3px; }
-
 html.paper-viewing, html.paper-viewing body { overflow: hidden; }
 #paperDialog {
   --rose: #98546b;
