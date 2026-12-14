@@ -1,7 +1,4 @@
 /* 기존 '우리들의 이야기' 버튼 */
-.story-gallery > summary {
-  background: #fcf3f6; border-color: #e6bdcb; color: #884e62;
-}
 .story-gallery > summary:active { background: #f8e7ed; }
 .story-gallery > summary:focus-visible { outline: 2px solid #b2687e; outline-offset: -3px; }
 
