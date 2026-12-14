@@ -547,6 +547,12 @@ p {
   list-style: none;      text-align: center;
   font-family: var(--serif);
   font-size: 18px;       cursor: pointer;
+  background: #fcf3f6;   border-color: #e6bdcb;
+  color: #884e62;
+}
+
+.story-gallery > summary:active {
+  background: #f8e7ed;
 }
 
 .story-gallery > summary::-webkit-details-marker {
