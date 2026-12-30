@@ -14,6 +14,19 @@ const waiting = isJihoon ? '유리' : '지훈';
 const runnerSubject = isJihoon ? '지훈이' : '유리가';
 const runnerTitle = isJihoon ? '신랑 지훈' : '신부 유리';
 
+const coupleNames = isJihoon ? 'Jihoon & Yuri' : 'Yuri & Jihoon';
+const coupleKo = isJihoon ? '지훈과 유리' : '유리와 지훈';
+
+document.querySelectorAll('[data-couple]').forEach(node => {
+  node.textContent = coupleNames;
+});
+document.title = '결혼합니다 · ' + coupleKo;
+document.getElementById('board').setAttribute('aria-label',
+  `${runner}에서 ${waiting}까지 손으로 길을 그려 주세요`);
+const endingCanvas = document.getElementById('ending');
+endingCanvas.setAttribute('aria-label',
+  endingCanvas.getAttribute('aria-label').replace('유리와 지훈', coupleKo));
+
 const LEVELS = [
   // 1단계 · 꽃길 미로
   {
