@@ -27,7 +27,7 @@ function coverArt(t,over){
     if(!over){
       pic('arch',277,123,185);
       shade(275,202,36,7,.15);
-      pic(isJihoon?'bride-open':'open',276,205+1.25*sin(t*3),0,117,true,0,true);
+      pic(isJihoon?'bride':'open',276,205+1.25*sin(t*3),0,117,!isJihoon,0,true);
       pic('rays',227,110+2*sin(t*3.5),25,0,false,-.42);
       pic('heart',182,87+4*sin(t*3),31+1.5*sin(t*3),0,false,-.19);
       spark(158,68,7,'#fffdf2');
@@ -72,4 +72,3 @@ function coverArt(t,over){
   pic('petal',60+5*sin(t*1.3),92+4*sin(t*1.7),14,0,false,t*.9);
   pic('petal',373+4*sin(t*2),67+7*sin(t*1.9),16,0,false,-t*.85);
 }
-
