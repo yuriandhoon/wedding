@@ -471,14 +471,6 @@ p {
   margin: 0 0 24px;
 }
 
-.closing .paper-download {
-  display: inline-block;
-  margin-top: 24px;   padding: 6px 8px;
-  color: inherit;     font-size: 17px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 .closing p { 
   font-family: var(--serif); 
   font-size: 16px; line-height: 2.2; 
@@ -488,6 +480,11 @@ p {
   display: grid;    gap: 10px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 26px;
+}
+
+.closing-actions .full-width {
+  grid-column: 1 / -1;
+  text-decoration: none;
 }
 
 .closing-actions .outline {
