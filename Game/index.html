@@ -13,7 +13,7 @@
 <main id="game">
  <section id="cover" aria-labelledby="title">
    <div class="sprigs" aria-hidden="true"><img src="art/branch-left.webp" alt=""><img src="art/branch-right.webp" alt=""></div>
-   <div class="names">Yuri &amp; Jihoon</div>
+   <div class="names"><span data-couple></span></div>
    <h2 id="title">결혼합니다</h2>
    <canvas id="illustration" aria-hidden="true" width="864" height="720"></canvas>
    <div class="life-row"><div class="hearts" id="cover-hearts" role="img"></div></div>
@@ -22,7 +22,7 @@
    <div class="wedding-day">2027. 04. 18</div>
  </section>
  <section id="play" aria-label="게임 진행" hidden>
- <div class="frieze" aria-hidden="true"><img src="art/branch-left.webp" alt="">Yuri &amp; Jihoon<img src="art/branch-right.webp" alt=""></div>
+ <div class="frieze" aria-hidden="true"><img src="art/branch-left.webp" alt=""><span data-couple></span><img src="art/branch-right.webp" alt=""></div>
  <header>
    <h1><img src="art/blossom.webp" alt="">결혼합니다<img src="art/blossom.webp" alt=""></h1>
  </header>
@@ -52,10 +52,10 @@
  </button>
 </main>
 <!-- 설정 → 게임 규칙 → 화면 → 음향 → 입력 및 진행 순으로 불러옵니다. -->
-<script src="levels.js"></script>
+<script src="levels.js?v=poses1"></script>
 <script src="rules.js"></script>
-<script src="draw.js"></script>
-<script src="cover.js"></script>
+<script src="draw.js?v=poses1"></script>
+<script src="cover.js?v=poses1"></script>
 <script src="sound.js"></script>
 <script src="play.js"></script>
 </body>
