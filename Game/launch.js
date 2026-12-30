@@ -1,13 +1,12 @@
-// Only the Yuri invitation loads this script. The actual game loads on demand.
 (() => {
   'use strict';
-  const link = document.getElementById('yuriGame');
+  const link = document.getElementById('game');
   if (!link || typeof HTMLDialogElement === 'undefined' ||
       !HTMLDialogElement.prototype.showModal) return;
 
   const dialog = document.createElement('dialog');
   dialog.setAttribute('aria-label', '결혼합니다 미니게임');
-  dialog.id = 'yuriGameDialog';
+  dialog.id = 'gameDialog';
   dialog.style.cssText = `
     position:fixed; inset:0; margin:0; padding:0; width:100%; height:100%;
     max-width:none; max-height:none; border:none; overflow:hidden;
@@ -25,7 +24,7 @@
   let frame, audio, priorOverflow, pushed = false;
   function finish(fromHistory = false) {
     if (!frame) return;
-    const goBack = !fromHistory && pushed && history.state?.yuriGame;
+    const goBack = !fromHistory && pushed && history.state?.game;
     pushed = false;
     if (dialog.open) dialog.close();
     frame.remove();
@@ -63,7 +62,7 @@
     dialog.showModal();
     frame.focus({preventScroll:true});
     try {
-      history.pushState({...history.state, yuriGame:true}, '', location.href);
+      history.pushState({...history.state, game:true}, '', location.href);
       pushed = true;
     } catch {
       // Without a history entry, use normal navigation so Back can still exit.
