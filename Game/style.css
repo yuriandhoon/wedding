@@ -1,7 +1,7 @@
 @font-face {
   font-family: GardenTitle;
   font-weight: 700;
-  src: url(fonts/title.woff);
+  src: url(fonts/title.woff?v=2);
 }
 
 @font-face {

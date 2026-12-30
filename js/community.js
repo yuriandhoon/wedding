@@ -113,10 +113,15 @@ function openRanking(saved = false) {
     rows.forEach((row, i) => {
       if (!i || rows[i-1].timeMs !== row.timeMs) rank = i + 1;
       const item = document.createElement('li');
-      const place = element('b', ['🥇','🥈','🥉'][rank-1] || rank);
-      place.setAttribute('aria-label', rank + '위');
+      const place = element('b', rank + '위');
+      const medal = ['🥇','🥈','🥉'][rank-1];
+      if (medal) {
+        const icon = element('span', medal);
+        icon.setAttribute('aria-hidden', 'true');
+        place.prepend(icon);
+      }
+      place.append(element('small', seconds(row.timeMs)));
       const player = element('strong', row.name);
-      player.append(element('small', seconds(row.timeMs)));
       if (row.mine) item.className = 'mine';
       item.append(place, player, element('span', row.message || '—'));
       list.append(item);

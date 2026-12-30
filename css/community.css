@@ -95,7 +95,7 @@
 #ranking ol { overflow-y: auto; margin: 0; padding: 0; }
 #ranking li, .columns {
   display: grid;
-  grid-template-columns: 38px 27% 1fr;
+  grid-template-columns: 27fr 23fr 50fr;
   align-items: center;
   gap: 8px;
   padding: 12px 6px;
@@ -103,7 +103,15 @@
   overflow-wrap: anywhere;
 }
 .columns { font-size: 13px; color: #91524c; border-color: #deb598; }
-.columns span:first-child, #ranking b { text-align: center; }
-#ranking small { display: block; color: #924948; font-variant-numeric: tabular-nums; }
-#ranking li span { white-space: pre-wrap; font-size: 14px; }
+#ranking .columns span:nth-child(-n+2), #ranking li > :is(b,strong) { text-align: center; }
+#ranking b { font-size: 18px; line-height: 1.35; }
+#ranking b span { font-size: 22px; vertical-align: middle; }
+#ranking small {
+  display: block;
+  font-size: 14px;
+  color: #924948;
+  font-variant-numeric: tabular-nums;
+}
+#ranking strong { font-size: 16px; }
+#ranking li > span { white-space: pre-wrap; font-size: 15px; }
 #ranking .mine { background: #fbe5e0; border-radius: 12px; }

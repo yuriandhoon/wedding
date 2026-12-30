@@ -1,7 +1,7 @@
 'use strict';
 const A={}, background=document.createElement('canvas');
 let q;
-const sand='#fff9eb',coffee='#523221',coral='#df4e49',dark='#ad3b37',lilac='#876449',red='#e14c49',cream='#fffdf7';
+const sand='#fff9eb',coffee='#523221',coral='#df4e49',dark='#ad3b37',red='#e14c49',cream='#fffdf7';
 const serif='GardenTitle,serif',sans='system-ui',en='Arial,sans-serif',pen='GardenInk';
 function use(c){
  q=c.getContext('2d');
@@ -273,8 +273,8 @@ function finale(t){
   if(x>116&&x<316&&y>83&&y<650)continue
   pic('petal',x,y,8+j%9,6+j%5,false,t*1.5+j)
  }
- txt('2027년 4월 18일 일요일 오후 3시',216,555,17.5,coffee,serif)
- txt('서울대학교 호암교수회관',216,589,16.5,lilac)
+ txt('2027년 4월 18일 일요일 오후 3시',216,555,19,coffee,serif)
+ txt('서울대학교 호암교수회관',216,589,19,coffee,serif)
  pic('blossom',216,631,24)
  line([[155,631],[190,631]],'#d9a78a',1.1);line([[242,631],[277,631]],'#d9a78a',1.1)
 }
