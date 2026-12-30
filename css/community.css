@@ -1,0 +1,66 @@
+#record {
+  min-height: 8cqw;
+  margin-bottom: 1.5cqw;
+  font-size: 3.9cqw;
+  color: #973f40;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#end #ending { max-height: 77%; }
+.community {
+  width: min(90vw, 400px);
+  max-height: 82dvh;
+  margin: auto;
+  padding: 0 22px 22px;
+  border: 0;
+  border-radius: 20px;
+  color: #594343;
+  background: #fffaf7;
+  font: 15px/1.65 system-ui, sans-serif;
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  word-break: keep-all;
+}
+.community::backdrop { background: #35252b88; }
+.board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  padding: 12px 0;
+  background: inherit;
+  font-size: 20px;
+}
+.community button {
+  padding: 10px 16px;
+  border: 0;
+  background: #f7e8e5;
+  border-radius: 24px;
+  color: #853c48;
+  font-size: 14px;
+}
+.community form { display: grid; gap: 10px; }
+.community input, .community textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e7d6d2;
+  border-radius: 10px;
+  line-height: 1.5;
+  font-family: inherit;
+  font-size: 16px;
+  color: inherit;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.community form button { background: #984656; color: white; }
+.community [role=status] { margin: 14px 0; color: #913c50; }
+.community ol, .community ul { padding: 0; margin: 8px 0; list-style-position: inside; }
+.community li {
+  padding: 12px 0;
+  border-top: 1px solid #ecdeda;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.community ul { list-style: none; }

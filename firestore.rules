@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validEntry(id) {
+      let d = request.resource.data;
+      return request.auth != null
+        && request.auth.uid == id
+        && d.name is string
+        && d.name.size() >= 1 && d.name.size() <= 20
+        && d.createdAt == request.time;
+    }
+
+    match /guestbook/{id} {
+      allow list: if request.query.limit <= 20;
+      allow create: if validEntry(id)
+        && request.resource.data.keys().hasOnly(['name','message','createdAt'])
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 1
+        && request.resource.data.message.size() <= 300;
+    }
+
+    match /rankings/{id} {
+      allow list: if request.query.limit <= 20;
+      allow create, update: if validEntry(id)
+        && request.resource.data.keys().hasOnly(['name','timeMs','createdAt'])
+        && request.resource.data.timeMs is int
+        && request.resource.data.timeMs > 0
+        && (request.method == 'create' || request.resource.data.timeMs < resource.data.timeMs);
+    }
+  }
+}

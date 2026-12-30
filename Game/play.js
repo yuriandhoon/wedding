@@ -69,8 +69,10 @@ function showCover(over=false){
   hearts('cover-hearts');
   coverArt(0,over);
 }
+let startedAt;
 function newGame(){
   if(!playable)return;
+  startedAt=performance.now();
   lives=maxLives;
   startLevel(0);
 }
@@ -178,6 +180,11 @@ function retryButtons(){
   say('');action('같은 길로 출발',launch);action('다시 그리기',reset,true);
 }
 function win(){
+  if(g.index===LEVELS.length-1){
+    const timeMs=Math.round(performance.now()-startedAt);
+    el('record').dataset.timeMs=timeMs;
+    el('record').textContent=(timeMs/1000).toFixed(3)+'초 · 축하 글과 기록 남기기';
+  }
   setMode('won');
   sound.play('win');
   say(LEVELS[g.index].success);
