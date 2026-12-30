@@ -258,23 +258,23 @@ function paint(g){
  players(g,v);
 }
 function finale(t){
- rect(0,0,432,668,0,sand)
- pic('branch-left',74,48,200,0,false,-.24);pic('branch-right',372,48,222,0,false,.17)
- txt(coupleNames,216,124,36,dark,pen)
- txt('저희 결혼합니다',216,178,30,coffee,serif)
- pic('arch',216,354,282)
- shade(216,487,98,13,.11)
- pic('hug',216,490,0,193,true,0,true)
- pic('heart',216,276+sin(t*4)*3,34)
+ rect(0,0,432,636,0,sand)
+ pic('branch-left',67,48,194,0,false,-.18);pic('branch-right',376,48,208,0,false,.14)
+ txt(coupleNames,216,94,40,dark,pen)
+ txt('저희 결혼합니다',216,147,33,coffee,serif)
+ pic('arch',216,330,325)
+ shade(216,484,112,13,.11)
+ pic('hug',216,487,0,224,true,0,true)
+ pic('heart',216,239+sin(t*4)*3,39)
  pic('rose',30,456,103);pic('bush',387,461,115)
  pic('tulip',4,487,81);pic('tulip',422,483,86)
  for(let j=0;j<32;j++){
   let x=(j*99+sin(1.7*t+j)*21+26*t+480)%480-22,y=(j*165+t*(35+j%7*4))%768-40
-  if(x>116&&x<316&&y>83&&y<650)continue
+  if(y>610 || (x>50&&x<382&&y>52))continue
   pic('petal',x,y,8+j%9,6+j%5,false,t*1.5+j)
  }
- txt('2027년 4월 18일 일요일 오후 3시',216,555,19,coffee,serif)
- txt('서울대학교 호암교수회관',216,589,19,coffee,serif)
- pic('blossom',216,631,24)
- line([[155,631],[190,631]],'#d9a78a',1.1);line([[242,631],[277,631]],'#d9a78a',1.1)
+ txt('2027년 4월 18일 일요일 오후 3시',216,534,21,coffee,serif)
+ txt('서울대학교 호암교수회관',216,571,21,coffee,serif)
+ pic('blossom',216,608,24)
+ line([[155,608],[190,608]],'#d9a78a',1.1);line([[242,608],[277,608]],'#d9a78a',1.1)
 }

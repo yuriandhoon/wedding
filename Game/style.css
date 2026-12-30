@@ -1,7 +1,7 @@
 @font-face {
   font-family: GardenTitle;
   font-weight: 700;
-  src: url(fonts/title.woff?v=2);
+  src: url(fonts/title.woff?v=3);
 }
 
 @font-face {
@@ -238,7 +238,7 @@ h1 img {
 #ending {
   width: 100%;
   height: auto;
-  max-height: 82%;
+  max-height: calc(100% - 24cqw);
   object-fit: contain;
 }
 
@@ -346,6 +346,9 @@ h1 img {
 
 #illustration {
   width: 100%;
+  min-height: 0;
+  max-height: 48%;
+  object-fit: contain;
   height: auto;
   display: block;
 }
@@ -370,14 +373,14 @@ h1 img {
 }
 
 #hint {
-  font-size: 4.1cqw;
+  font-size: calc(4.1cqw - 1px);
   font-weight: 600;
   line-height: 1.55;
   letter-spacing: -.035em;
   text-align: center;
   white-space: pre-line;
   margin: 0;
-  min-height: 12.8cqw;
+  min-height: 3.1em;
   word-break: keep-all;
   color: #63422e;
 }
@@ -386,7 +389,7 @@ h1 img {
   color: white;
   width: 68%;
   border-radius: 100px;
-  min-height: 12.9cqw;
+  min-height: 11cqw;
   padding: 0 6cqw;
   gap: 2.5cqw;
   background: #bf4b49;

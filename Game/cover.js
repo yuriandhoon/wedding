@@ -25,9 +25,9 @@ function coverArt(t,over){
     pic('rose',371,244,85);
     pic('tulip',401,270,57);
     if(!over){
-      pic('arch',277,123,185);
+      pic('arch',277,120,200);
       shade(275,202,36,7,.15);
-      pic(waiting.greet,276,205+1.25*sin(t*3),0,117,!waiting.greetLeft,0,true);
+      pic(waiting.greet,276,205+1.25*sin(t*3),0,128,!waiting.greetLeft,0,true);
       pic('rays',227,110+2*sin(t*3.5),25,0,false,-.42);
       pic('heart',182,87+4*sin(t*3),31+1.5*sin(t*3),0,false,-.19);
       spark(158,68,7,'#fffdf2');
@@ -43,7 +43,7 @@ function coverArt(t,over){
       line([[224,189],[234,198],[226,209]],'#fffbe6',10);
       line([[224,189],[234,198],[226,209]],'#e65548',5.8);
       shade(126,290,45,7,.14);
-      pic(runner.prefix+'run-2',110+1.7*sin(3*t),299-3*abs(sin(t*3)),0,156,false,.02*sin(t*3),true);
+      pic(runner.prefix+'run-2',110+1.7*sin(3*t),299-3*abs(sin(t*3)),0,170,false,.02*sin(t*3),true);
       pic('rays',167,152+2*sin(t*3),21,0,true,.15);
       shade(319,306,24,4,.16);
       pic('bunny',319,307,0,56+1.1*sin(t*3.8),true,0,true);
