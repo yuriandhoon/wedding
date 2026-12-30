@@ -11,7 +11,7 @@ function use(c){
 const actorArt=isJihoon?'groom-':'';
 async function preload(){
  const images='arch blossom bouquet branch-left branch-right bride bunny bush fall field groom heart hop hug idle open petal pond proposal rays ring rose run-1 run-2 run-3 run-4 tulip'.split(' ');
- if(isJihoon)images.push('groom-run-1','groom-run-2','groom-run-3','groom-run-4','groom-idle','groom-fall','bride-open');
+ if(isJihoon)images.push('groom-run-1','groom-run-2','groom-run-3','groom-run-4','groom-idle','groom-fall','bride-wait');
  await Promise.all(images.map(id=>new Promise((resolve,reject)=>{
   const image=A[id]=new Image();
   image.onload=resolve;image.onerror=reject;
@@ -146,9 +146,8 @@ function players(g,v){
  if(!contact||T<.37){
   shade(bx,by+20,18,4)
   if(isJihoon){
-   const cheering=arrived&&i!==3;
-   // 대기 그림은 왼쪽, 환영 그림은 오른쪽을 바라봅니다.
-   pic(cheering?'bride-open':'bride',bx,by+21+bob*.5,0,70,cheering ? !rev : rev,0,true)
+   // 두 그림 모두 왼쪽을 향하므로 목표가 왼쪽에 있는 2단계에서만 뒤집습니다.
+   pic(arrived?'bride':'bride-wait',bx,by+21+bob*.5,0,70,rev,0,true)
   }
   else if(arrived&&i===3)pic('proposal',bx-4,by+21,0,61,true,0,true)
   else if(arrived)pic('open',bx,by+21+bob*.5,0,69,!rev,0,true)
@@ -228,7 +227,7 @@ function paint(g){
 function finale(t){
  rect(0,0,432,668,0,sand)
  pic('branch-left',74,48,200,0,false,-.24);pic('branch-right',372,48,222,0,false,.17)
- txt('Yuri  &  Jihoon',216,124,36,dark,pen)
+ txt(coupleNames,216,124,36,dark,pen)
  txt('저희 결혼합니다',216,178,30,coffee,serif)
  pic('arch',216,354,282)
  shade(216,487,98,13,.11)
@@ -246,4 +245,3 @@ function finale(t){
  pic('blossom',216,631,24)
  line([[155,631],[190,631]],'#d9a78a',1.1);line([[242,631],[277,631]],'#d9a78a',1.1)
 }
-
