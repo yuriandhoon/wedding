@@ -64,7 +64,7 @@ function showCover(over=false){
   if(over)sound.play('lost');
   el('title').textContent=over?'아쉬워요!':'결혼합니다';
   el('hint').textContent=over?stage+'\n하트를 모두 썼어요. 다시 도전해 볼까요?':
-    '유리부터 지훈까지 길을 그려 주세요.\n손을 떼면 유리가 달려가요!';
+    `${runner}부터 ${waiting}까지 길을 그려 주세요.\n손을 떼면 ${runnerSubject} 달려가요!`;
   el('start').firstElementChild.textContent=over?'처음부터 다시 도전':'게임 시작';
   el('start').disabled=false;
   hearts('cover-hearts');
@@ -130,16 +130,20 @@ function append(e,last){
   extendPath(p,v,pt,last);
   if(p.issue)say(p.issue,true);
   else if(p.finish)say(v.rabbits.length?'토끼를 살피고 손을 떼면 출발해요':'손을 떼면 출발해요');
-  else if(v.items.length&&p.pickups.length===v.items.length)say('이제 지훈에게 길을 이으세요');
-  else if(p.pickups.length)say(g.index===3?'반지를 지나 지훈에게 가세요':'하트 '+p.pickups.length+' / '+v.items.length);
+  else if(v.items.length&&p.pickups.length===v.items.length)
+    say(`이제 ${waiting}에게 길을 이으세요`);
+  else if(p.pickups.length)
+    say(g.index===3
+      ? `반지를 지나 ${waiting}에게 가세요`
+      : '하트 '+p.pickups.length+' / '+v.items.length);
 }
 function down(e){
   if(!canPlay()||pointer!==null||!e.isPrimary||e.button!==0||!['ready','invalid','failed','retry'].includes(g.state))return;
   e.preventDefault();
   const v=LEVELS[g.index];
   const [x,y]=coord(e);
-  if(hypot(x-v.start[0],y-v.start[1]+10)>50){
-    if(g.state==='ready')say('신부 유리를 누른 채로 길을 그려 주세요');
+  if(g.state==='ready')
+    say(`${runnerTitle}을 누른 채로 길을 그려 주세요`);
     return;
   }
   reset();
@@ -164,7 +168,7 @@ function up(e){
   if(!p.finish||p.issue){
     setMode('invalid');
     if(p.issue)loseLife();
-    say(p.issue||'유리부터 지훈까지 한 번에 이어 주세요',true);
+    say(p.issue||`${runner}부터 ${waiting}까지 한 번에 이어 주세요`,true);
     return;
   }
   launch();
@@ -174,8 +178,10 @@ function launch(){
   g.travel=0;g.picked=[];g.taken=0;
   setMode('running');
   sound.play('run');
-  say(LEVELS[g.index].rabbits.length?'토끼를 피해 달려요!':'지훈에게 가는 중이에요');
-}
+  say(LEVELS[g.index].rabbits.length
+    ? '토끼를 피해 달려요!'
+    : `${waiting}에게 가는 중이에요`);
+  }
 function fail(){
   setMode('failed');loseLife();say('앗, 토끼와 부딪혔어요!',true);
 }
