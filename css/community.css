@@ -1,66 +1,109 @@
-#record {
-  min-height: 8cqw;
-  margin-bottom: 1.5cqw;
-  font-size: 3.9cqw;
-  color: #973f40;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+#rankings {
+  width: 68%;
+  min-height: 11cqw;
+  margin-top: 2.7cqw;
+  border: 1.5px solid #bf4b49;
+  border-radius: 100px;
+  color: #a23d3b;
+  font-size: 4.1cqw;
 }
+#illustration { max-height: 43%; object-fit: contain; }
 #end #ending { max-height: 77%; }
+#result {
+  margin: 1cqw 0 3cqw;
+  font-size: 4.4cqw;
+  font-weight: 700;
+  color: #973f40;
+}
+#record { font-size: 4.1cqw; }
 .community {
-  width: min(90vw, 400px);
-  max-height: 82dvh;
-  margin: auto;
-  padding: 0 22px 22px;
-  border: 0;
-  border-radius: 20px;
-  color: #594343;
-  background: #fffaf7;
-  font: 15px/1.65 system-ui, sans-serif;
-  overscroll-behavior: contain;
-  overflow-y: auto;
-  word-break: keep-all;
-}
-.community::backdrop { background: #35252b88; }
-.board-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  padding: 12px 0;
-  background: inherit;
-  font-size: 20px;
-}
-.community button {
-  padding: 10px 16px;
-  border: 0;
-  background: #f7e8e5;
+  width: min(92vw, 440px);
+  max-width: none;
+  max-height: 86dvh;
+  padding: 24px clamp(16px,5vw,26px);
+  border: 1px solid #efdecb;
   border-radius: 24px;
-  color: #853c48;
-  font-size: 14px;
+  background: var(--paper);
+  color: var(--brown);
+  font: 15px/1.55 var(--ui);
+  overscroll-behavior: contain;
+  box-shadow: 0 16px 52px #40262130;
 }
-.community form { display: grid; gap: 10px; }
-.community input, .community textarea {
+.community::backdrop { background: #37232680; }
+.community .close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  font: 24px var(--ui);
+  color: #964846;
+}
+.community h2 {
+  text-align: center;
+  font: 700 23px/1.4 GardenTitle,serif;
+  margin: 0 0 14px;
+}
+.community h2::before {
+  content: "";
+  display: block;
+  margin: 0 auto 8px;
+  width: 110px;
+  height: 21px;
+  background: url(../Game/art/blossom.webp) center/21px auto no-repeat,
+    linear-gradient(to right,#dab48f 33%,transparent 33% 67%,#dab48f 67%) center/100% 1px no-repeat;
+}
+#letter-result {
+  margin: auto;
+  width: fit-content;
+  padding: 4px 16px;
+  border-radius: 24px;
+  background: #fbe6df;
+  color: #913f40;
+  font-weight: 700;
+}
+.community form { display: grid; gap: 16px; margin-top: 20px; }
+.community label { font-weight: 600; }
+.community :is(input,textarea) {
+  display: block;
   width: 100%;
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid #e7d6d2;
-  border-radius: 10px;
-  line-height: 1.5;
-  font-family: inherit;
-  font-size: 16px;
+  margin-top: 6px;
+  padding: 11px 13px;
+  border: 1px solid #e5d3c3;
+  border-radius: 12px;
+  background: #fffefb;
   color: inherit;
-  user-select: text;
+  font: 16px/1.5 var(--ui);
   -webkit-user-select: text;
+  user-select: text;
+  resize: vertical;
 }
-.community form button { background: #984656; color: white; }
-.community [role=status] { margin: 14px 0; color: #913c50; }
-.community ol, .community ul { padding: 0; margin: 8px 0; list-style-position: inside; }
-.community li {
-  padding: 12px 0;
-  border-top: 1px solid #ecdeda;
-  white-space: pre-wrap;
+.community input:read-only { background: #f3eadf; }
+.community :is(input,textarea):focus { outline: 2px solid #c77d8b; }
+.community .primary {
+  width: 100%;
+  min-height: 48px;
+  font-size: 16px;
+  box-shadow: 0 3px #983c39;
+}
+.community [role=status]:not(:empty), .community .retry {
+  margin: 12px auto;
+  text-align: center;
+  color: #93423e;
+}
+#ranking[open] { display: flex; flex-direction: column; padding-inline: 12px; }
+#ranking ol { overflow-y: auto; margin: 0; padding: 0; }
+#ranking li, .columns {
+  display: grid;
+  grid-template-columns: 38px 27% 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 6px;
+  border-bottom: 1px solid #efdecb;
   overflow-wrap: anywhere;
 }
-.community ul { list-style: none; }
+.columns { font-size: 13px; color: #91524c; border-color: #deb598; }
+.columns span:first-child, #ranking b { text-align: center; }
+#ranking small { display: block; color: #924948; font-variant-numeric: tabular-nums; }
+#ranking li span { white-space: pre-wrap; font-size: 14px; }
+#ranking .mine { background: #fbe5e0; border-radius: 12px; }

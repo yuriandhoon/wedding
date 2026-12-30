@@ -11,7 +11,13 @@ service cloud.firestore {
     }
 
     match /guestbook/{id} {
+      allow update: if request.auth != null && request.auth.uid == id
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["message"])
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 1
+        && request.resource.data.message.size() <= 300;
       allow list: if request.query.limit <= 20;
+      allow get: if request.auth != null && request.auth.uid == id;
       allow create: if validEntry(id)
         && request.resource.data.keys().hasOnly(['name','message','createdAt'])
         && request.resource.data.message is string
@@ -21,11 +27,13 @@ service cloud.firestore {
 
     match /rankings/{id} {
       allow list: if request.query.limit <= 20;
+      allow get: if request.auth != null && request.auth.uid == id;
       allow create, update: if validEntry(id)
         && request.resource.data.keys().hasOnly(['name','timeMs','createdAt'])
         && request.resource.data.timeMs is int
         && request.resource.data.timeMs > 0
-        && (request.method == 'create' || request.resource.data.timeMs < resource.data.timeMs);
+        && (request.method == 'create' || (request.resource.data.name == resource.data.name
+          && request.resource.data.timeMs < resource.data.timeMs));
     }
   }
 }

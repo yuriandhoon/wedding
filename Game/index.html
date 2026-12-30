@@ -8,8 +8,8 @@
 <title>결혼합니다 · 유리와 지훈</title>
 <link rel="icon" href="art/blossom.webp">
 <link rel="stylesheet" href="style.css?v=game2">
-<link rel="stylesheet" href="../css/community.css">
-<script type="module" src="../js/community.js"></script>
+<link rel="stylesheet" href="../css/community.css?v=4">
+<script type="module" src="../js/community.js?v=4"></script>
 </head>
 <body>
 <main id="game">
@@ -21,6 +21,7 @@
    <div class="life-row"><div class="hearts" id="cover-hearts" role="img"></div></div>
    <p id="hint" role="status">정원을 준비하고 있어요</p>
    <button id="start" class="primary" disabled><span>게임 시작</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-6-6 6 6-6 6"/></svg></button>
+   <button id="rankings" aria-haspopup="dialog">순위 보기</button>
    <div class="wedding-day">2027. 04. 18</div>
  </section>
  <section id="play" aria-label="게임 진행" hidden>
@@ -41,8 +42,8 @@
  </section>
  <section id="end" hidden>
    <canvas id="ending" width="864" height="1336" aria-label="유리와 지훈의 결혼식 · 2027년 4월 18일 오후 3시 · 서울대학교 호암교수회관"></canvas>
-   <button id="record">축하 글과 기록 남기기</button>
-   <button id="again" class="primary">처음부터 다시 하기</button>
+   <div id="result" role="status"></div>
+   <button id="record" class="primary" aria-haspopup="dialog">축하 글 남기기</button>
  </section>
  <button id="mute" type="button" aria-label="음소거" aria-pressed="false" title="음소거">
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -52,12 +53,32 @@
   </svg>
  </button>
 </main>
+<dialog id="letter" class="community" aria-labelledby="letter-title">
+  <button type="button" class="close" aria-label="닫기" autofocus>×</button>
+  <h2 id="letter-title">축하의 글 남기기</h2>
+  <div id="letter-result"></div>
+  <form>
+    <label>이름<input name="nickname" maxlength="20" required placeholder="이름을 입력해 주세요"></label>
+    <label>축하의 글<textarea name="message" rows="4" maxlength="300" placeholder="두 사람에게 축하의 마음을 전해 주세요"></textarea></label>
+    <button class="primary" type="submit">마음 전하기</button>
+  </form>
+  <div role="status"></div>
+  <button class="retry" hidden>다시 불러오기</button>
+</dialog>
+<dialog id="ranking" class="community" aria-labelledby="ranking-title">
+  <button type="button" class="close" aria-label="닫기" autofocus>×</button>
+  <h2 id="ranking-title">완주 순위</h2>
+  <div role="status"></div>
+  <button class="retry" hidden>다시 불러오기</button>
+  <div class="columns"><span>순위</span><span>이름 · 기록</span><span>축하의 글</span></div>
+  <ol tabindex="0" aria-label="전체 완주 순위"></ol>
+</dialog>
 <!-- 설정 → 게임 규칙 → 화면 → 음향 → 입력 및 진행 순으로 불러옵니다. -->
 <script src="levels.js?v=game2"></script>
 <script src="rules.js?v=game2"></script>
 <script src="draw.js?v=game2"></script>
 <script src="cover.js?v=game2"></script>
 <script src="sound.js?v=game2"></script>
-<script src="play.js?v=game3"></script>
+<script src="play.js?v=game4"></script>
 </body>
 </html>

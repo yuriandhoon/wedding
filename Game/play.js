@@ -109,7 +109,8 @@ function startLevel(index){
   reset();
   paint(g);
 }
-el('start').onclick=el('again').onclick=newGame;
+el('start').onclick=newGame;
+el('ranking').onclose=()=>{if(playable)showCover();};
 function coord(e){
   const box=board.getBoundingClientRect();
   return [clamp((e.clientX-box.left)*408/box.width,7,401),clamp((e.clientY-box.top)*532/box.height,7,525)];
@@ -182,8 +183,8 @@ function retryButtons(){
 function win(){
   if(g.index===LEVELS.length-1){
     const timeMs=Math.round(performance.now()-startedAt);
-    el('record').dataset.timeMs=timeMs;
-    el('record').textContent=(timeMs/1000).toFixed(3)+'초 · 축하 글과 기록 남기기';
+    el('result').textContent=(Math.round(timeMs/10)/100).toFixed(2)+'초';
+    document.dispatchEvent(new CustomEvent('finish',{detail:timeMs}));
   }
   setMode('won');
   sound.play('win');

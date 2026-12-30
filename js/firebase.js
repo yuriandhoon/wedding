@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getFirestore, collection, query, orderBy, limit, getDocs, doc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { getFirestore, collection, query, orderBy, limit, getDocsFromServer, startAfter, doc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyBHbgSLLR-vsmQbJddBRRCskVVKrr0ERcc",
@@ -25,24 +25,55 @@ if (window.top === window && location.hostname === "yuriandhoon.github.io") {
   startAnalytics().catch(error => console.warn("방문 통계 초기화 실패", error));
 }
 
-export async function entries(board) {
-  const order = board === 'guestbook' ? orderBy('createdAt', 'desc') : orderBy('timeMs');
-  const result = await getDocs(query(collection(db, board), order, limit(20)));
-  return result.docs.map(entry => entry.data());
+// Read all pages under the existing per-query limit, including tied scores.
+async function entries(board, field) {
+  const rows = new Map();
+  let cursor;
+  do {
+    const constraints = [orderBy(field), limit(20)];
+    if (cursor) constraints.push(startAfter(cursor));
+    const page = await getDocsFromServer(query(collection(db, board), ...constraints));
+    for (const entry of page.docs) rows.set(entry.id, entry.data());
+    if (page.size < 20) break;
+    cursor = page.docs.at(-1);
+  } while (cursor);
+  return rows;
 }
 
-export async function save({ name, message, timeMs }) {
+async function session() {
   const { getAuth, signInAnonymously } = await import(
     "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"
   );
   const auth = getAuth(app);
   await auth.authStateReady();
+  return { auth, signInAnonymously };
+}
+
+export async function leaderboard() {
+  const [scores, notes, { auth }] = await Promise.all([
+    entries('rankings', 'timeMs'), entries('guestbook', 'createdAt'), session()
+  ]);
+  return Array.from(scores, ([id, score]) => ({
+    ...score, mine: id === auth.currentUser?.uid, message: notes.get(id)?.message || ''
+  }));
+}
+
+export async function save({ name, message, timeMs }) {
+  const { auth, signInAnonymously } = await session();
   const user = auth.currentUser || (await signInAnonymously(auth)).user;
-  const batch = writeBatch(db);
-  const createdAt = serverTimestamp();
-  if (message) {
-    batch.set(doc(db, 'guestbook', user.uid), { name, message, createdAt });
-  }
-  batch.set(doc(db, 'rankings', user.uid), { name, timeMs, createdAt });
-  await batch.commit();
+  const score = doc(db, 'rankings', user.uid);
+  const note = doc(db, 'guestbook', user.uid);
+  await runTransaction(db, async transaction => {
+    const best = (await transaction.get(score)).data();
+    const previous = (await transaction.get(note)).data();
+    const owner = best?.name || previous?.name || name;
+    const createdAt = serverTimestamp();
+    if (message && message !== previous?.message) {
+      if (previous) transaction.update(note, { message });
+      else transaction.set(note, { name: owner, message, createdAt });
+    }
+    if (!best || timeMs < best.timeMs) {
+      transaction.set(score, { name: owner, timeMs, createdAt });
+    }
+  });
 }
