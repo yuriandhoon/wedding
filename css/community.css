@@ -126,6 +126,19 @@
 #ranking strong { font-size: 15px; }
 #ranking li > span { white-space: pre-wrap; font-size: 14px; }
 #ranking .mine { background: #fbe5e0; border-radius: 12px; }
-#write-note { flex-shrink: 0; margin-top: 16px; }
+#write-note {
+  align-self: flex-end;
+  flex-shrink: 0;
+  margin-top: 14px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #c9c5bf;
+  border-radius: 8px;
+  background: #fff;
+  color: #444;
+  font-size: 14px;
+  font-weight: 500;
+}
+#write-note:active:not(:disabled) { background: #f3f3f3; }
 #write-note:disabled { opacity: .6; }
 #ranking li > strong:first-child { grid-column: 2; }
