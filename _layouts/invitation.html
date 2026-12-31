@@ -43,7 +43,8 @@
       설치나 빌드 없이, 이 폴더 그대로 GitHub Pages에서 사용할 수 있습니다.
     -->
     <script src="js/config.js" defer></script>
-    <script type="module" src="js/firebase.js"></script>
+    <!-- 방문 통계 로딩이 늦어져도 청첩장 기능은 바로 실행합니다. -->
+    <script type="module" src="js/firebase.js" async></script>
     <script src="js/main.js" defer></script>
     <script src="js/ui.js" defer></script>
     <script src="js/map-viewer.js" defer></script>
