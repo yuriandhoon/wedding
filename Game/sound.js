@@ -1,6 +1,8 @@
 'use strict';
 // 효과음은 미리 준비하고 배경음은 화면에 따라 불러옵니다.
 const sound=(()=>{
+  // 각 음원의 기본 볼륨에 곱하는 전체 배율입니다.
+  const musicVolume=1, effectsVolume=1;
   const cache=new Map();
   // The invitation opens a context in its click event, before the iframe loads.
   let ctx=window.frameElement?.gardenAudio, active=null, scene='', generation=0;
@@ -74,13 +76,13 @@ const sound=(()=>{
     };
     active={src,gain};
     src.start();
-    fade(gain,playing ? .53 : .6,.05);
+    fade(gain,musicVolume*(playing ? .53 : .6),.05);
   }
   const cues={
     tap:['tap',.29,1.08], run:['tap',.35,1.38],
-    pick:['pick',.54,1], crash:['bump',.60,.73],
-    wrong:['miss',.50,.92], lost:['miss',.60,.62],
-    win:['pass',.56,1], finale:['pick',.55,.8]
+    pick:['pick',.46,1], crash:['bump',.25,.73],
+    wrong:['miss',.35,.92], lost:['miss',.27,.62],
+    win:['pass',.32,1], finale:['pick',.31,.8]
   };
   function preloadEffects(){
     if(!ctx){
@@ -99,7 +101,7 @@ const sound=(()=>{
     const src=ctx.createBufferSource(),gain=ctx.createGain();
     src.buffer=buffer;
     src.playbackRate.value=rate*(cue==='pick'?[1,1.12,1.25,1.33,1.5,1.67][number%6]:1);
-    gain.gain.value=level;
+    gain.gain.value=effectsVolume*level;
     src.connect(gain);gain.connect(output());
     src.start();
   }
