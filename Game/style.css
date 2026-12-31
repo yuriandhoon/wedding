@@ -44,13 +44,26 @@ body {
   overflow: hidden;
 }
 
+#game, #play, #cover, #end, #controls {
+  flex-direction: column;
+}
+
+#game, #play, #cover, #end, #controls, #title, #message,
+header, button, .status, .life-row, .hearts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h1, #level, #dots, .wedding-day {
+  display: flex;
+  align-items: center;
+}
+
 button {
   border: 0;
   background: none;
-  display: flex;
   cursor: pointer;
-  align-items: center;
-  justify-content: center;
   color: inherit;
   font: inherit;
   font-weight: 700;
@@ -85,18 +98,11 @@ svg {
   position: relative;
   width: min(100%,540px,calc(var(--vh,100vh)*.61364));
   height: min(100%,calc(var(--w,390px)*1.87));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   container-type: inline-size;
 }
 
 header {
   width: 94%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   margin-top: auto;
   height: 15.3cqw;
   min-height: 40px;
@@ -104,8 +110,6 @@ header {
 }
 
 h1 {
-  display: flex;
-  align-items: center;
   gap: 2.8cqw;
   margin: 0;
   font-size: 5.65cqw;
@@ -140,10 +144,6 @@ h1 img {
 }
 
 #controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
   gap: 1.5cqw;
   margin-top: var(--space,0);
   height: 24.6cqw;
@@ -157,8 +157,6 @@ h1 img {
   background: #f9dfd7;
   border-radius: 28px;
   color: var(--pink);
-  display: flex;
-  align-items: center;
   font-weight: 700;
   padding: 0 3.6cqw;
   min-height: 6.8cqw;
@@ -170,10 +168,7 @@ h1 img {
   line-height: 1.25;
   font-size: 3.85cqw;
   min-height: 6.1cqw;
-  display: flex;
-  align-items: center;
   gap: 2cqw;
-  justify-content: center;
   font-weight: 650;
   letter-spacing: -.04em;
 }
@@ -201,9 +196,7 @@ h1 img {
 }
 
 #dots {
-  display: flex;
   gap: 2cqw;
-  align-items: center;
   height: 1.7cqw;
 }
 
@@ -229,10 +222,6 @@ h1 img {
   inset: 0;
   z-index: 3;
   background: var(--paper);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
 }
 
 #ending {
@@ -251,18 +240,8 @@ h1 img {
 /* The garden, the cover and the invitation occupy the same safe area. */
 #play,#cover {
   position: relative;
-  display: flex;
   width: 100%;
   height: 100%;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.status,.life-row,.hearts {
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .status,.life-row {
@@ -327,9 +306,6 @@ h1 img {
 }
 
 #title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   gap: 3cqw;
   margin: 1.65cqw 0 1cqw;
   font: 700 9.3cqw/1.35 GardenTitle,serif;
@@ -389,15 +365,18 @@ h1 img {
   color: #63422e;
 }
 
+.primary, #rankings, #back-to-cover {
+  border-radius: 100px;
+  min-height: 11cqw;
+  font-size: 4.1cqw;
+}
+
 .primary {
   color: white;
   width: 68%;
-  border-radius: 100px;
-  min-height: 11cqw;
   padding: 0 6cqw;
   gap: 2.5cqw;
   background: #bf4b49;
-  box-shadow: inset 0 0 0 1px #b83d39,0 .8cqw 0 #943534,0 1.55cqw 0 #e9b09955;
   letter-spacing: -.02em;
 }
 
@@ -406,18 +385,9 @@ h1 img {
   margin: 5.1cqw 0 .8cqw;
 }
 
-#again {
-  font-size: 4.1cqw;
-}
-
 #start svg {
   width: 5.25cqw;
   height: 5.25cqw;
-}
-
-button.primary:active {
-  transform: translateY(.45cqw);
-  box-shadow: 0 .35cqw 0 #963938;
 }
 
 #start:disabled {
@@ -427,20 +397,9 @@ button.primary:active {
 .wedding-day {
   height: 6.4cqw;
   margin-top: 1.4cqw;
-  display: flex;
-  align-items: center;
-  gap: 1.7cqw;
   letter-spacing: .05em;
   color: #956244;
   font-size: 5.05cqw;
-}
-
-.wedding-day:before,.wedding-day:after {
-  content: "";
-  border-radius: 50%;
-  background: #dc9d8a;
-  width: .94cqw;
-  height: .94cqw;
 }
 
 @media (min-aspect-ratio:4/7) {

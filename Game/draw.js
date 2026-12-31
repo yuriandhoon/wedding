@@ -77,19 +77,16 @@ function pathLine(g){
  const {route:p,state,travel,t}=g;
  if(!p||p.length<3)return;
  const progress=state==='failed'?0:travel;
- // 그린 길은 끝에만 점이 추가되므로 새 구간만 계산합니다. 다시 그리면 경로가 교체됩니다.
- const step=3.5, samples=p.samples;
- while(samples.length*step<p.length)samples.push(at(p,samples.length*step));
- const split=Math.ceil(progress/step);
- if(split>1){
-  const visited=samples.slice(0,split);
-  visited.push(at(p,progress));
-  line(visited,'#ce675984',4,[6,9]);
+ const {points,lengths}=p;
+ let pts=points;
+ if(progress>0){
+  const split=segmentEnd(lengths,progress);
+  const here=at(p,progress,split);
+  line([...points.slice(0,split),here],'#ce675984',4,[6,9]);
+  if(progress>=p.length)return;
+  pts=[here,...points.slice(split)];
  }
- if(split>=samples.length)return;
- const end=p.points[p.points.length-1], [x,y]=end;
- const pts=samples.slice(split);
- pts.push(end);
+ const [x,y]=points[points.length-1];
  line(pts,'#fffcedd9',8.25,[10,11]);
  line(pts,red,5.5,[10,11]);
  if(p.issue){

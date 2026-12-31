@@ -14,26 +14,25 @@
   const dialog = document.createElement("dialog");
   if (!dialog.showModal) return;
   const side = script.dataset.role === "groom" ? "jihoon" : "yuri";
-  const icon = paths => '<svg viewBox="0 0 24 24" aria-hidden="true">' + paths + '</svg>';
+  const icon = paths => '<svg viewBox="0 0 24 24">' + paths + '</svg>';
   dialog.id = "paperDialog";
-  dialog.setAttribute("aria-label", "종이 청첩장");
   dialog.innerHTML = `
     <div class="paper-tools">
       <div class="paper-nav">
-        <button type="button" id="paperPrev" aria-label="이전 면">${icon('<path d="m15 5-7 7 7 7"/>')}</button>
-        <span id="paperCount" aria-live="polite" aria-atomic="true"></span>
-        <button type="button" id="paperNext" aria-label="다음 면">${icon('<path d="m9 5 7 7-7 7"/>')}</button>
+        <button type="button" id="paperPrev">${icon('<path d="m15 5-7 7 7 7"/>')}</button>
+        <span id="paperCount"></span>
+        <button type="button" id="paperNext">${icon('<path d="m9 5 7 7-7 7"/>')}</button>
       </div>
       <div class="paper-actions">
-        <a id="paperSave" download aria-label="종이 청첩장 PDF 내려받기" title="종이 청첩장 PDF 내려받기">
+        <a id="paperSave" download title="종이 청첩장 PDF 내려받기">
           <span>${icon('<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>')}내려받기</span>
         </a>
-        <button type="button" id="paperClose" aria-label="청첩장 닫기" autofocus>${icon('<path d="m6 6 12 12M18 6 6 18"/>')}</button>
+        <button type="button" id="paperClose" autofocus>${icon('<path d="m6 6 12 12M18 6 6 18"/>')}</button>
       </div>
     </div>
-    <div id="paperTrack" role="region" aria-label="종이 청첩장. 한 손가락으로 넘기고 두 손가락으로 확대하거나 두 번 누르세요." tabindex="0">
-      <canvas hidden aria-hidden="true"></canvas>
-      <div class="paper-message" id="paperLoading" role="status" hidden>청첩장을 불러오는 중입니다.</div>
+    <div id="paperTrack" tabindex="0">
+      <canvas hidden></canvas>
+      <div class="paper-message" id="paperLoading" hidden>청첩장을 불러오는 중입니다.</div>
       <div class="paper-message" id="paperError" hidden>
         이 면을 불러오지 못했습니다.
         <a id="paperFallback" target="_blank" rel="noopener">PDF로 보기</a>
@@ -43,16 +42,13 @@
   byId("paperSave").href = byId("paperFallback").href = link.href;
   link.textContent = "종이 청첩장 보기";
   link.removeAttribute("download");
-  link.setAttribute("aria-haspopup", "dialog");
-  link.setAttribute("aria-controls", dialog.id);
 
   const track = byId("paperTrack");
   const canvas = track.querySelector("canvas"), ctx = canvas.getContext("2d");
   const prev = byId("paperPrev"), next = byId("paperNext");
-  const labels = ["표지", "초대의 글", "오시는 길", "뒷표지"];
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const pageCount = 4;
   const images = [];
-  const valid = i => i >= 0 && i < labels.length;
+  const valid = i => i >= 0 && i < pageCount;
   const ready = i => images[i]?.complete && images[i].naturalWidth > 0;
   const clamp = x => Math.max(0, Math.min(1, x));
   let index = 0, drag = null, turn = null, frame = 0;
@@ -78,7 +74,7 @@
     const img = new Image();
     img.hidden = true;
     img.draggable = false;
-    img.alt = "종이 청첩장 " + labels[i];
+    img.alt = "";
     img.fetchPriority = priority;
     img.decoding = "async";
     images[i] = img;
@@ -114,7 +110,7 @@
     images.forEach((img, i) => { img.hidden = i !== index || !ready(i); });
     byId("paperLoading").hidden = images[index].complete;
     byId("paperError").hidden = !images[index].complete || ready(index);
-    byId("paperCount").textContent = (index + 1) + " / " + labels.length;
+    byId("paperCount").textContent = (index + 1) + " / " + pageCount;
     prev.disabled = !valid(index - 1);
     next.disabled = !valid(index + 1);
     if (dialog.open && ready(index)) loadPage(index + 1);
@@ -122,7 +118,7 @@
 
   // 종이가 접히는 선은 항상 수직입니다. 이전 면은 같은 동작을 역순으로 그립니다.
   function paint(p) {
-    if (!turn || !ctx || motion.matches) return;
+    if (!turn || !ctx) return;
     const low = Math.min(index, turn.to);
     if (!ready(low) || !ready(low + 1)) return;
     const w = canvas.width, h = canvas.height;
@@ -186,7 +182,7 @@
 
   function settle(commit) {
     if (!turn) return;
-    if (!ctx || motion.matches || !ready(index) || !ready(turn.to)) {
+    if (!ctx || !ready(index) || !ready(turn.to)) {
       finish(commit);
       return;
     }

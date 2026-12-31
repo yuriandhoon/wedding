@@ -24,6 +24,7 @@ function load() {
 
 document.addEventListener('finish', event => {
   timeMs = event.detail;
+  result.textContent = seconds(timeMs);
   pending = fetchResult();
 });
 
@@ -93,7 +94,7 @@ form.onsubmit = async event => {
   if (saving) return;
   const close = letter.querySelector('.close');
   saving = close.disabled = submit.disabled = true;
-  status(letter).textContent = '저장 중…';
+  status(letter).textContent = '';
   try {
     const saved = await (await backend()).save({ name, message: text, timeMs: letterTime });
     letter.close();
@@ -126,7 +127,6 @@ function openRanking(savedRows) {
     rankingRows = rows;
     writeNote.disabled = false;
     writeNote.textContent = rows.some(row => row.mine && row.message) ? '방명록 수정하기' : '방명록 남기기';
-    if (savedRows) status(ranking).textContent = '저장했어요.';
     if (!rows.length) status(ranking).textContent = '첫 번째 축하의 글을 남겨 주세요!';
     let rank;
     rows.forEach((row, i) => {
@@ -137,7 +137,6 @@ function openRanking(savedRows) {
         const medal = ['🥇','🥈','🥉'][rank-1];
         if (medal) {
           const icon = element('span', medal);
-          icon.setAttribute('aria-hidden', 'true');
           place.prepend(icon);
         }
         place.append(element('small', seconds(row.timeMs)));

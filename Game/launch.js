@@ -5,7 +5,6 @@
       !HTMLDialogElement.prototype.showModal) return;
 
   const dialog = document.createElement('dialog');
-  dialog.setAttribute('aria-label', '결혼합니다 미니게임');
   dialog.id = 'gameDialog';
   dialog.style.cssText = `
     position:fixed; inset:0; margin:0; padding:0; width:100%; height:100%;
@@ -18,8 +17,6 @@
     env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);`;
   dialog.append(box);
   document.body.append(dialog);
-  link.setAttribute('aria-controls', dialog.id);
-  link.setAttribute('aria-haspopup', 'dialog');
 
   let frame, audio, priorOverflow, pushed = false;
   function finish(fromHistory = false) {

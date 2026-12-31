@@ -55,8 +55,8 @@
       <!-- 01. 첫 화면: 대표 사진·이름·예식 일시. 사진 경로와 이름은 config.js에서 수정 -->
       <section class="hero">
         <!-- 꽃잎은 이 첫 구역 안에만 생성됩니다. -->
-        <div class="petals" id="petals" aria-hidden="true"></div>
-        <img class="hero-title-image" src="Files/Wedding_Title.png" alt="결혼합니다!">
+        <div class="petals" id="petals"></div>
+        <img class="hero-title-image" src="Files/Wedding_Title.png" alt="">
         <div class="cover" id="cover"></div>
         
         <h1>
@@ -68,18 +68,17 @@
         <p class="caption">서울대학교 호암교수회관</p>
       </section>
 
-      <!-- 02. 초대글 : 본문은 config.js의 invitation에 적습니다. -->
+      <!-- 02. 초대글 이미지 -->
       <section class="invitation">
         <h2>초대의 글</h2>
-        <img class="invitation-art" src="{{ page.letter_image | relative_url }}" alt="초대글" aria-describedby="invitationText">
-        <p id="invitationText" class="visually-hidden"></p>
+        <img class="invitation-art" src="{{ page.letter_image | relative_url }}" alt="">
       </section>
 
       <!-- 04. 사진 갤러리 : ui.js가 config.js의 photos 목록으로 사진 버튼을 만듭니다. -->
       <section class="gallery">
         <h2>갤러리</h2>
-        <div class="gallery-frame" id="galleryFrame" role="region" aria-label="웨딩 사진" tabindex="0"></div>
-        <div class="gallery-grid" id="gallery" aria-label="웨딩 사진 목록"></div>
+        <div class="gallery-frame" id="galleryFrame" tabindex="0"></div>
+        <div class="gallery-grid" id="gallery"></div>
 
         <details class="story-gallery" id="storyGallery" hidden>
           <summary>우리들의 이야기</summary>
@@ -93,7 +92,7 @@
         <p class="venue">서울시 관악구 관악로 1</p>
         <p class="venue" data-bind="venue.name"></p>
         <p data-bind="venue.caution"></p>
-        <img class="map-illustration" src="Files/Map.jpg" alt="호암교수회관 지도">  
+        <img class="map-illustration" src="Files/Map.jpg" alt="">
         <div class="maplinks" id="mapLinks" hidden></div>
         <div class="transport">
           <article>
@@ -121,21 +120,21 @@
         </details>
         
         <details class="account-group" data-locked>
-          <summary aria-disabled="true">{{ second.label | escape }}</summary>
+          <summary>{{ second.label | escape }}</summary>
           <div id="{{ second_role }}Accounts"></div>
         </details>
       </section>
 
       <!-- 03. 예식 날짜 : 숫자는 main.js가 자동으로 채웁니다. -->
       <section class="date pink">
-      <div class="date-display" aria-label="2027년 4월 18일 오후 3시">
+      <div class="date-display">
         <span class="date-part"><strong>2027</strong>년 </span>
         <span class="date-part"><strong>4</strong>월 </span>
         <span class="date-part"><strong>18</strong>일 </span>
         <span class="date-part">오후 <strong>3</strong>시</span>
       </div>
         <p class="date-sub" id="dateSub">우리의 시작까지</p>
-        <div class="countdown" aria-label="예식까지 남은 시간">
+        <div class="countdown">
           <div class="time"><b id="days">—</b><small>일</small></div>
           <div class="time"><b id="hours">—</b><small>시간</small></div>
           <div class="time"><b id="minutes">—</b><small>분</small></div>
@@ -168,20 +167,19 @@
     </main>
 
     <!-- 복사 등의 결과를 잠깐 보여 주는 공통 안내 메시지입니다. -->
-    <div class="toast" id="toast" role="status"></div>
+    <div class="toast" id="toast"></div>
 
   <!-- 사진 확대창 -->
-  <dialog class="story-dialog" id="storyDialog" aria-label="우리들의 이야기 사진 크게 보기">
+  <dialog class="story-dialog" id="storyDialog">
   <div class="story-toolbar">
-    <div class="story-nav" role="group" aria-label="사진 이동">
-      <button type="button" id="storyPrevious" aria-label="이전 사진">‹</button>
-      <span id="storyCount" aria-live="polite"></span>
-      <button type="button" id="storyNext" aria-label="다음 사진">›</button>
+    <div class="story-nav">
+      <button type="button" id="storyPrevious">‹</button>
+      <span id="storyCount"></span>
+      <button type="button" id="storyNext">›</button>
     </div>
-    <button type="button" class="story-close" id="storyClose" aria-label="사진 닫기" autofocus>×</button>
+    <button type="button" class="story-close" id="storyClose" autofocus>×</button>
   </div>
-    <div class="story-slider" id="storySlider" tabindex="0" role="region"
-         aria-label="사진을 좌우로 넘겨 보기"></div>
+    <div class="story-slider" id="storySlider" tabindex="0"></div>
   </dialog>
   <script src="{{ '/Paper/viewer.js' | relative_url }}" data-role="{{ first_role }}" defer></script>
   </body>

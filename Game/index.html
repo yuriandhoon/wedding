@@ -7,58 +7,58 @@
 <meta name="robots" content="noindex">
 <title>결혼합니다 · 유리와 지훈</title>
 <link rel="icon" href="art/blossom.webp">
-<link rel="stylesheet" href="style.css?v=game5">
-<link rel="stylesheet" href="../css/community.css?v=10">
-<script type="module" src="../js/community.js?v=7"></script>
+<link rel="stylesheet" href="style.css?v=game7">
+<link rel="stylesheet" href="../css/community.css?v=game6">
+<script type="module" src="../js/community.js?v=game8"></script>
 </head>
 <body>
 <main id="game">
- <section id="cover" aria-labelledby="title">
-   <div class="sprigs" aria-hidden="true"><img src="art/branch-left.webp" alt=""><img src="art/branch-right.webp" alt=""></div>
+ <section id="cover">
+   <div class="sprigs"><img src="art/branch-left.webp" alt=""><img src="art/branch-right.webp" alt=""></div>
    <div class="names" id="couple"></div>
    <h2 id="title">결혼합니다</h2>
-   <canvas id="illustration" aria-hidden="true" width="864" height="720"></canvas>
-   <div class="life-row"><div class="hearts" id="cover-hearts" role="img"></div></div>
-   <p id="hint" role="status">정원을 준비하고 있어요</p>
-   <button id="start" class="primary" disabled><span>게임 시작</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-6-6 6 6-6 6"/></svg></button>
-   <button id="rankings" aria-haspopup="dialog">방명록 보기</button>
-   <div class="wedding-day">2027. 04. 18</div>
+   <canvas id="illustration" width="864" height="720"></canvas>
+   <div class="life-row"><div class="hearts" id="cover-hearts"></div></div>
+   <p id="hint">정원을 준비하고 있어요</p>
+   <button id="start" class="primary" disabled><span>게임 시작</span><svg viewBox="0 0 20 20"><path d="M3 10h13m-6-6 6 6-6 6"/></svg></button>
+   <button id="rankings">방명록 보기</button>
+   <div class="wedding-day">• 2027. 04. 18 •</div>
  </section>
- <section id="play" aria-label="게임 진행" hidden>
+ <section id="play" hidden>
  <header>
    <h1><img src="art/blossom.webp" alt="">결혼합니다<img src="art/blossom.webp" alt=""></h1>
  </header>
  <div id="field">
-   <canvas id="board" width="816" height="1064" aria-label="유리에서 지훈까지 손으로 길을 그려 주세요"></canvas>
+   <canvas id="board" width="816" height="1064"></canvas>
  </div>
  <div id="controls">
   <div class="status">
    <span id="level"></span>
-   <div class="hearts" id="lives" role="img" aria-live="polite"></div>
+   <div class="hearts" id="lives"></div>
   </div>
-   <div id="message" role="status">정원을 준비하고 있어요</div>
-   <div id="dots" aria-hidden="true"></div>
+   <div id="message">정원을 준비하고 있어요</div>
+   <div id="dots"></div>
  </div>
  </section>
  <section id="end" hidden>
-   <canvas id="ending" width="864" height="1272" aria-label="유리와 지훈의 결혼식 · 2027년 4월 18일 오후 3시 · 서울대학교 호암교수회관"></canvas>
-   <div id="result" role="status"></div>
+   <canvas id="ending" width="864" height="1272"></canvas>
+   <div id="result"></div>
    <div class="end-actions">
-     <button id="record" class="primary" aria-haspopup="dialog">방명록 남기기</button>
+     <button id="record" class="primary">방명록 남기기</button>
      <button id="back-to-cover" type="button">돌아가기</button>
    </div>
  </section>
- <button id="mute" type="button" aria-label="음소거" aria-pressed="false" title="음소거">
-  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+ <button id="mute" type="button" aria-pressed="false" title="음소거">
+  <svg viewBox="0 0 24 24" focusable="false">
    <path d="M3 9h4l5-4v14l-5-4H3z"/>
    <path class="waves" d="M15.7 8.7a5 5 0 0 1 0 6.6M18.5 5.7a9 9 0 0 1 0 12.6"/>
    <path class="off" d="m16 9.5 5 5m0-5-5 5"/>
   </svg>
  </button>
 </main>
-<dialog id="letter" class="community" aria-labelledby="letter-title">
-  <button type="button" class="close" aria-label="닫기" autofocus>×</button>
-  <h2 id="letter-title">방명록 남기기</h2>
+<dialog id="letter" class="community">
+  <button type="button" class="close" autofocus>×</button>
+  <h2>방명록 남기기</h2>
   <div id="letter-result"></div>
   <form>
     <label>이름<input name="nickname" maxlength="20" required placeholder="이름을 입력해 주세요"></label>
@@ -68,21 +68,21 @@
   <div role="status"></div>
   <button class="retry" hidden>다시 불러오기</button>
 </dialog>
-<dialog id="ranking" class="community" aria-labelledby="ranking-title">
-  <button type="button" class="close" aria-label="닫기" autofocus>×</button>
-  <h2 id="ranking-title">방명록</h2>
+<dialog id="ranking" class="community">
+  <button type="button" class="close" autofocus>×</button>
+  <h2>방명록</h2>
   <div role="status"></div>
   <button class="retry" hidden>다시 불러오기</button>
   <div class="columns"><span>순위·기록</span><span>이름</span><span>축하의 글</span></div>
-  <ol tabindex="0" aria-label="전체 방명록"></ol>
-  <button id="write-note" type="button" aria-haspopup="dialog" disabled>방명록 남기기</button>
+  <ol tabindex="0"></ol>
+  <button id="write-note" type="button" disabled>방명록 남기기</button>
 </dialog>
 <!-- 설정 → 게임 규칙 → 화면 → 음향 → 입력 및 진행 순으로 불러옵니다. -->
-<script src="levels.js?v=game2"></script>
-<script src="rules.js?v=game2"></script>
-<script src="draw.js?v=game4"></script>
-<script src="cover.js?v=game3"></script>
-<script src="sound.js?v=game2"></script>
-<script src="play.js?v=game5"></script>
+<script src="levels.js?v=game8"></script>
+<script src="rules.js?v=game6"></script>
+<script src="draw.js?v=game6"></script>
+<script src="cover.js?v=game7"></script>
+<script src="sound.js?v=game6"></script>
+<script src="play.js?v=game8"></script>
 </body>
 </html>

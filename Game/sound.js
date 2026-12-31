@@ -1,5 +1,5 @@
 'use strict';
-// audio 폴더에서 필요한 음원만 불러오고 이번 게임이 끝날 때까지 재사용합니다.
+// 효과음은 미리 준비하고 배경음은 화면에 따라 불러옵니다.
 const sound=(()=>{
   const cache=new Map();
   // The invitation opens a context in its click event, before the iframe loads.
@@ -26,11 +26,8 @@ const sound=(()=>{
   function unlock(){
     if(hidden())return;
     try{
-      if(!ctx){
-        const Context=window.AudioContext||window.webkitAudioContext;
-        if(!Context)return;
-        ctx=new Context();
-      }
+      if(!ctx)preloadEffects();
+      if(!ctx)return;
       if(ctx.state!=='running')ctx.resume().catch(()=>{});
       if(scene&&!generation)mix();
     }catch{return;}
@@ -85,6 +82,15 @@ const sound=(()=>{
     wrong:['miss',.50,.92], lost:['miss',.60,.62],
     win:['pass',.56,1], finale:['pick',.55,.8]
   };
+  function preloadEffects(){
+    if(!ctx){
+      const Context=window.AudioContext||window.webkitAudioContext;
+      if(!Context)return;
+      try{ctx=new Context();}catch{return;} // 첫 터치에서 다시 시도합니다.
+    }
+    for(const [key] of Object.values(cues))clip(key+'.wav');
+  }
+  preloadEffects();
   async function play(cue,number=0){
     if(!ctx||muted||hidden())return;
     const [key,level,rate]=cues[cue];

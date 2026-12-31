@@ -3,11 +3,8 @@
   margin-top: 2.7cqw;
 }
 #rankings, #back-to-cover {
-  min-height: 11cqw;
   border: 1.5px solid #bf4b49;
-  border-radius: 100px;
   color: #a23d3b;
-  font-size: 4.1cqw;
 }
 #result {
   margin: 1cqw 0 3cqw;
@@ -25,7 +22,6 @@
 #record {
   width: 100%;
   padding: 0 1cqw;
-  font-size: 4.1cqw;
 }
 .community {
   width: min(92vw, 440px);
@@ -95,7 +91,6 @@
   width: 100%;
   min-height: 48px;
   font-size: 16px;
-  box-shadow: 0 3px #983c39;
 }
 .community [role=status]:not(:empty), .community .retry {
   margin: 12px auto;
@@ -138,6 +133,5 @@
   font-size: 14px;
   font-weight: 500;
 }
-#write-note:active:not(:disabled) { background: #f3f3f3; }
 #write-note:disabled { opacity: .6; }
 #ranking li > strong:first-child { grid-column: 2; }

@@ -20,10 +20,8 @@ const el = id => document.getElementById(id);
 const board = el('board'), ending = el('ending');
 el('couple').textContent = coupleNames;
 document.title = '결혼합니다 · ' + coupleKo;
-board.setAttribute('aria-label', `${runner.name}에서 ${waiting.name}까지 손으로 길을 그려 주세요`);
-ending.setAttribute('aria-label', ending.getAttribute('aria-label').replace('유리와 지훈', coupleKo));
 
-// speed는 초당 이동 거리, delay는 성공 후 대기 시간(초)입니다.
+// speed는 초당 이동 거리(초)입니다.
 // mirror는 배경과 도착 방향, faceLeft는 출발할 때의 방향입니다.
 // 각 단계의 위치는 가로 408, 세로 532인 게임판의 왼쪽 위를 기준으로 합니다.
 // start와 goal은 [가로 위치, 세로 위치]입니다.
@@ -36,7 +34,7 @@ const LEVELS = [
   {
     label: "꽃길 미로",
     success: "두 사람이 만났어요!",
-    speed: 224, delay: 1.55, showNames: true,
+    speed: 224, showNames: true,
     help: `${runner.name}부터 ${waiting.name}까지 길을 그려 주세요`,
     start: [57, 467], goal: [344, 91],
     props: [
@@ -52,7 +50,7 @@ const LEVELS = [
   {
     label: "여섯 개의 마음",
     success: "하트 6개를 모두 모았어요!",
-    speed: 224, delay: 1.55, mirror: true, faceLeft: true,
+    speed: 224, mirror: true, faceLeft: true,
     help: "하트 6개를 모두 모아 주세요",
     start: [342, 454],
     goal: [60, 93],
@@ -72,7 +70,7 @@ const LEVELS = [
   {
     label: "토끼 세 마리",
     success: "토끼 세 마리를 피했어요!",
-    speed: 188, delay: 1.55,
+    speed: 188,
     help: `토끼 세 마리를 피해 ${waiting.name}에게 가세요`,
     start: [59, 467], goal: [344, 88],
     props: [
@@ -88,7 +86,7 @@ const LEVELS = [
   {
     label: "프러포즈",
     success: "우리, 결혼할까요?",
-    speed: 235, delay: 2.2, proposal: true, faceLeft: true,
+    speed: 235, proposal: true, faceLeft: true,
     help: "부케를 먼저 챙기고 반지를 찾아 주세요",
     start: [332, 458],
     goal: [343, 93],
@@ -106,7 +104,7 @@ const LEVELS = [
   {
     label: "마지막 꽃길",
     success: "두 사람의 인연을 이어 주셔서 감사합니다",
-    speed: 199, delay: 2.2, hug: true, arch: [300, 91, 175],
+    speed: 199, hug: true, arch: [300, 91, 175],
     help: "하트 3개를 모두 모아 주세요",
     start: [55, 462],
     goal: [330, 120],
@@ -117,7 +115,7 @@ const LEVELS = [
     ],
     rabbits: [
       [344, 3.24, -1],
-      {"around": 3, "rx": 66, "ry": 46, "period": 3.4}
+      {"around": 3, "rx": 66, "ry": 46, "period": 3.4 / 1.1}
     ],
     items: [ ["heart", 219, 389], ["heart", 99, 266], ["heart", 260, 193] ],
   },

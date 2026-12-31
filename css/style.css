@@ -146,14 +146,6 @@ p {
   height: auto;     border-radius: 6px;
 }
 
-/* 화면에는 숨기되 화면 읽기 도구에는 초대글을 전달 */
-.visually-hidden {
-  position: absolute;  border: 0;
-  width: 1px;          height: 1px;
-  padding: 0;          margin: -1px; overflow: hidden;
-  clip-path: inset(50%); white-space: nowrap;
-}
-
 /* 07. 연분홍 배경과 예식 날짜
  * HTML에 class="pink"가 붙은 구역은 같은 배경색을 사용합니다. */
 
@@ -666,8 +658,6 @@ p {
   display: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .account-group summary::after, .story-gallery > summary::after {
-    transition: transform .28s ease;
-  }
+.account-group summary::after, .story-gallery > summary::after {
+  transition: transform .28s ease;
 }

@@ -170,18 +170,14 @@ function bindInvitationZoom(view, getImage, swipe = {}) {
   const open = document.createElement('button');
   open.type = 'button';
   open.className = 'venue-map-open';
-  open.setAttribute('aria-label', '약도 크게 보기');
-  open.setAttribute('aria-haspopup', 'dialog');
-  open.setAttribute('aria-controls', 'venueMapDialog');
   (map.closest('a.map-zoom') || map).replaceWith(preview);
   preview.append(map, open);
 
   dialog.id = 'venueMapDialog';
-  dialog.setAttribute('aria-label', '약도 크게 보기');
   dialog.innerHTML = `
-    <button type="button" aria-label="약도 닫기" autofocus>×</button>
-    <div class="vm-view" role="region" aria-label="약도. 두 손가락으로 확대하거나 두 번 누르세요." tabindex="0">
-      <img draggable="false" alt="호암교수회관 약도">
+    <button type="button" autofocus>×</button>
+    <div class="vm-view" tabindex="0">
+      <img draggable="false" alt="">
     </div>`;
   document.body.append(dialog);
   const view = dialog.querySelector('.vm-view'), photo = view.querySelector('img');

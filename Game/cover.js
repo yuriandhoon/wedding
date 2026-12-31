@@ -1,24 +1,15 @@
 'use strict';
 // Opening and last-heart scenes reuse the same hand-drawn sprites as the game.
 const illustration=el('illustration');
-function windowPath(){
-  q.beginPath();
-  q.moveTo(31,300);
-  q.lineTo(31,188);
-  q.bezierCurveTo(31,85,109,10,216,10);
-  q.bezierCurveTo(323,10,401,85,401,188);
-  q.lineTo(401,300);
-  q.quadraticCurveTo(401,330,371,330);
-  q.lineTo(61,330);
-  q.quadraticCurveTo(31,330,31,300);
-  q.closePath();
-}
+const windowPath=new Path2D(
+  'M31 300 L31 188 C31 85 109 10 216 10 C323 10 401 85 401 188 '+
+  'L401 300 Q401 330 371 330 L61 330 Q31 330 31 300 Z'
+);
 function coverArt(t,over){
   use(illustration);
   q.clearRect(0,0,432,360);
   stack(()=>{
-    windowPath();
-    q.clip();
+    q.clip(windowPath);
     pic('field',216,177,376);
     // Side flowers sit behind the route, with the characters drawn on top.
     pic('bush',42,177,91);
@@ -60,8 +51,7 @@ function coverArt(t,over){
     }
     sprinkle(t,22);
   });
-  windowPath();
-  q.strokeStyle='#bb9163';q.lineWidth=1.7;q.stroke();
+  q.strokeStyle='#bb9163';q.lineWidth=1.7;q.stroke(windowPath);
   pic('rose',48,306,91);
   pic('bush',82,329,62);
   pic('tulip',29,318,52);

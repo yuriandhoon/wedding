@@ -29,18 +29,22 @@ function rabbit(lane,t,j,props){
 }
 
 function pathFrom(start){
-  return {points:[start],lengths:[0],length:0,samples:[],pickups:[],issue:null,finish:false};
+  return {points:[start],lengths:[0],length:0,pickups:[],issue:null,finish:false};
 }
 
-function at(path,d){
-  const {points,lengths,length}=path;
-  if(d<=0||length===0)return points[0];
-  if(d>=length)return points[points.length-1];
-  let i=0,j=points.length-1;
+function segmentEnd(lengths,d){
+  let i=0,j=lengths.length-1;
   while(j>i+1){
     const m=(i+j)>>1;
     if(lengths[m]>d)j=m;else i=m;
   }
+  return j;
+}
+
+function at({points,lengths,length},d,j=segmentEnd(lengths,d)){
+  if(d<=0||length===0)return points[0];
+  if(d>=length)return points[points.length-1];
+  const i=j-1;
   const u=(d-lengths[i])/(lengths[j]-lengths[i]);
   return [mix(points[i][0],points[j][0],u),mix(points[i][1],points[j][1],u)];
 }

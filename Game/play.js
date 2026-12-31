@@ -2,7 +2,6 @@
 
 const message=el('message');
 const maxLives=3;
-const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let lastTick=0, pointer=null, playable=false;
 let lives=maxLives, g={};
 
@@ -42,7 +41,6 @@ function hearts(id){
     img.alt='';
     img.className=i<lives?'':'empty';
   });
-  row.setAttribute('aria-label','남은 하트 '+lives+'개');
 }
 function loseLife(){
   lives--;
@@ -188,7 +186,6 @@ function retryButtons(){
 function win(){
   if(g.index===LEVELS.length-1){
     const timeMs=Math.round(performance.now()-startedAt);
-    el('result').textContent=(Math.round(timeMs/10)/100).toFixed(2)+'초';
     document.dispatchEvent(new CustomEvent('finish',{detail:timeMs}));
   }
   setMode('won');
@@ -200,6 +197,7 @@ function advance(dt){
   const v=LEVELS[g.index],p=g.route;
   g.t+=dt;
   const elapsed=g.t-g.changed;
+  const finalLevel=g.index===LEVELS.length-1;
   if(!lives){
     if(elapsed>.85)showCover(true);
     return;
@@ -222,8 +220,8 @@ function advance(dt){
     resetMovement();
     setMode('retry');
     retryButtons();
-  }else if(g.state==='won'&&elapsed>v.delay){
-    if(g.index===LEVELS.length-1){
+  }else if(g.state==='won'&&elapsed>=(finalLevel?2.2:1.5)){
+    if(finalLevel){
       setMode('end');screen('end');sound.play('finale');
     }else startLevel(g.index+1);
   }else if(g.state==='invalid'&&elapsed>1.5)reset();
@@ -234,7 +232,7 @@ function tick(now){
     lastTick=now;
     if(g.state==='intro'||g.state==='over'){
       g.t+=dt;
-      if(!reducedMotion.matches)coverArt(g.t,g.state==='over');
+      coverArt(g.t,g.state==='over');
     }else{
       advance(dt);
       if(g.state!=='over')paint(g);

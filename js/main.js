@@ -17,18 +17,16 @@ const Wedding = (() => {
   const getConfig = (path) => path.split('.').reduce((value, key) => value?.[key], CONFIG);
 
   // 같은 이름이 여러 구역에 있어도 config.js 한 곳만 바꾸면 모두 바뀝니다.
-  // textContent로 넣으므로 초대글이나 이름을 HTML 코드로 해석하지 않습니다.
+  // textContent로 넣으므로 이름을 HTML 코드로 해석하지 않습니다.
   for (const element of document.querySelectorAll('[data-bind]')) {
     element.textContent = getConfig(element.dataset.bind) || '';
   }
 
-  $('invitationText').textContent = CONFIG.invitation;
-
   // 갤러리에서 재사용하는 사진 생성 도구입니다.
   // lazy는 화면 가까이에 온 사진부터 불러와 초기 부담을 줄입니다.
-  function createPhoto(src, alt) {
+  function createPhoto(src) {
     const image = new Image();
-    image.alt = alt;
+    image.alt = '';
     image.loading = 'lazy';
     image.src = src;
     return image;
@@ -37,13 +35,13 @@ const Wedding = (() => {
   function createThumbnail(src) {
     const filename = src.split("/").pop();
     const thumbName = filename.replace(/\.[^/.]+$/, ".webp");
-    return createPhoto(`Files/Thumbs/${thumbName}`, "");
+    return createPhoto(`Files/Thumbs/${thumbName}`);
   }
 
   // 대표 사진은 첫 화면에 필요하므로 바로 읽습니다.
   if (CONFIG.coverPhoto) {
     const image = new Image();
-    image.alt = '신랑 신부의 웨딩 사진';
+    image.alt = '';
     image.loading = 'eager';
     image.addEventListener('load', () => $('cover').replaceChildren(image));
     image.src = CONFIG.coverPhoto;

@@ -1,25 +1,12 @@
 /*
  * config.js — 자주 수정할 청첩장 정보를 한곳에 모은 파일
- * 이름, 날짜, 사진, 초대글, 장소, 계좌를 바꾸려면 이 파일을 먼저 여세요.
+ * 이름, 날짜, 사진, 장소, 계좌를 바꾸려면 이 파일을 먼저 여세요.
  * 이 파일은 다른 JavaScript 파일보다 먼저 읽어야 합니다.
  */
 
 const CONFIG = {
   "dateISO": "2027-04-18T15:00:00+09:00", // 예식 날짜와 시간
   "coverPhoto": "Files/Pictures/Main_Picture.jpg", // 대표 사진
-  "invitation": `결혼합니다.
-
-최진오·배순득의 아들 최지훈, 정영균·김명숙의 딸 정유리
-
-함께하는 날들이 즐거워
-앞으로의 날들도 함께하기로 했습니다.
-
-많이 웃고 서로를 아끼며
-오래도록 나란히 걷겠습니다.
-
-저희가 첫걸음을 내딛는 기쁜 날,
-소중한 분들을 초대합니다.`,   // 초대글
-
   "photos": ["Files/Pictures/Gallery_01.jpg", "Files/Pictures/Gallery_02.jpg", "Files/Pictures/Gallery_03.jpg",
              "Files/Pictures/Gallery_04.jpg", "Files/Pictures/Gallery_05.jpg", "Files/Pictures/Gallery_06.jpg",
              "Files/Pictures/Gallery_07.jpg", "Files/Pictures/Gallery_08.jpg", "Files/Pictures/Gallery_09.jpg"], // 갤러리 사진
