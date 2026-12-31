@@ -126,3 +126,6 @@
 #ranking strong { font-size: 15px; }
 #ranking li > span { white-space: pre-wrap; font-size: 14px; }
 #ranking .mine { background: #fbe5e0; border-radius: 12px; }
+#write-note { flex-shrink: 0; margin-top: 16px; }
+#write-note:disabled { opacity: .6; }
+#ranking li > strong:first-child { grid-column: 2; }

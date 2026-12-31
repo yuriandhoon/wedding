@@ -53,9 +53,13 @@ export async function leaderboard() {
   const [scores, notes, { auth }] = await Promise.all([
     entries('rankings', 'timeMs'), entries('guestbook', 'createdAt'), session()
   ]);
-  return Array.from(scores, ([id, score]) => ({
+  const rows = Array.from(scores, ([id, score]) => ({
     ...score, mine: id === auth.currentUser?.uid, message: notes.get(id)?.message || ''
   }));
+  for (const [id, note] of notes) {
+    if (!scores.has(id)) rows.push({ name: note.name, message: note.message, mine: id === auth.currentUser?.uid });
+  }
+  return rows;
 }
 
 export async function save({ name, message, timeMs }) {
@@ -72,13 +76,14 @@ export async function save({ name, message, timeMs }) {
       if (previous) transaction.update(note, { message });
       else transaction.set(note, { name: owner, message, createdAt });
     }
-    if (!best || timeMs < best.timeMs) {
+    const improved = timeMs != null && (!best || timeMs < best.timeMs);
+    if (improved) {
       transaction.set(score, { name: owner, timeMs, createdAt });
     }
     return {
       mine: true,
       name: owner,
-      timeMs: Math.min(timeMs, best?.timeMs ?? timeMs),
+      timeMs: improved ? timeMs : best?.timeMs,
       message: message || previous?.message || ''
     };
   });

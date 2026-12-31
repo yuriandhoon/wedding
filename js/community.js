@@ -4,10 +4,12 @@ const form = letter.querySelector('form');
 const { nickname, message } = form.elements;
 const submit = form.querySelector('button');
 const result = document.getElementById('result');
-const backend = () => import('./firebase.js?v=5');
+const backend = () => import('./firebase.js?v=6');
 const seconds = ms => (Math.round(ms / 10) / 100).toFixed(2) + '초';
 const status = dialog => dialog.querySelector('[role=status]');
-let timeMs, pending, letterRows, saving = false;
+const writeNote = document.getElementById('write-note');
+const letterResult = document.getElementById('letter-result');
+let timeMs, pending, letterRows, rankingRows, letterTime, saving = false;
 
 // Warm up Firebase without reading the guestbook or blocking the game.
 backend().then(api => api.session()).catch(error => console.warn('Firebase 준비 실패', error));
@@ -27,7 +29,7 @@ document.addEventListener('finish', event => {
 
 function fetchResult() {
   return load().then(rows => {
-    const faster = rows.filter(row => !row.mine && row.timeMs < timeMs);
+    const faster = rows.filter(row => !row.mine && row.timeMs != null && row.timeMs < timeMs);
     result.textContent = (faster.length + 1) + '위 · ' + seconds(timeMs);
     return rows;
   }).catch(error => {
@@ -57,21 +59,25 @@ async function populate(dialog, request, render) {
 }
 
 function openLetter() {
+  const noteOnly = ranking.open;
+  letterTime = noteOnly ? undefined : timeMs;
+  letterResult.hidden = noteOnly;
   if (!letter.open) letter.showModal();
   form.hidden = true;
-  document.getElementById('letter-result').textContent = result.textContent;
-  populate(letter, pending || fetchResult(), rows => {
+  letterResult.textContent = noteOnly ? '' : result.textContent;
+  populate(letter, noteOnly ? rankingRows : pending || fetchResult(), rows => {
     letterRows = rows;
     const mine = rows.find(row => row.mine);
     nickname.value = mine?.name || '';
     nickname.readOnly = !!mine;
     message.value = mine?.message || '';
-    message.required = !!mine?.message;
-    submit.textContent = mine ? '수정하기' : '마음 전하기';
-    document.getElementById('letter-result').textContent = result.textContent;
+    message.required = noteOnly || !!mine?.message;
+    submit.textContent = mine?.message ? '수정하기' : '마음 전하기';
+    letterResult.textContent = noteOnly ? '' : result.textContent;
     form.hidden = false;
   });
 }
+writeNote.onclick = openLetter;
 document.getElementById('record').onclick = openLetter;
 letter.querySelector('.retry').onclick = openLetter;
 letter.oncancel = event => { if (saving) event.preventDefault(); };
@@ -89,11 +95,13 @@ form.onsubmit = async event => {
   saving = close.disabled = submit.disabled = true;
   status(letter).textContent = '저장 중…';
   try {
-    const saved = await (await backend()).save({ name, message: text, timeMs });
+    const saved = await (await backend()).save({ name, message: text, timeMs: letterTime });
     letter.close();
-    const rows = letterRows.filter(row => !row.mine);
-    rows.push(saved);
-    rows.sort((a, b) => a.timeMs - b.timeMs);
+    const rows = letterRows.slice();
+    const index = rows.findIndex(row => row.mine);
+    if (index < 0) rows.push(saved);
+    else rows[index] = saved;
+    rows.sort((a, b) => (a.timeMs ?? Infinity) - (b.timeMs ?? Infinity));
     openRanking(rows);
   } catch (error) {
     console.warn(error);
@@ -112,25 +120,32 @@ function element(tag, text) {
 function openRanking(savedRows) {
   if (!ranking.open) ranking.showModal();
   const list = ranking.querySelector('ol');
+  writeNote.disabled = true;
   list.replaceChildren();
   populate(ranking, savedRows ?? load(), rows => {
-    if (savedRows) status(ranking).textContent = '저장했어요. 개인 최고 기록을 표시해요.';
-    if (!rows.length) status(ranking).textContent = '첫 번째 완주의 주인공이 되어 보세요!';
+    rankingRows = rows;
+    writeNote.disabled = false;
+    writeNote.textContent = rows.some(row => row.mine && row.message) ? '방명록 수정하기' : '방명록 남기기';
+    if (savedRows) status(ranking).textContent = '저장했어요.';
+    if (!rows.length) status(ranking).textContent = '첫 번째 축하의 글을 남겨 주세요!';
     let rank;
     rows.forEach((row, i) => {
-      if (!i || rows[i-1].timeMs !== row.timeMs) rank = i + 1;
       const item = document.createElement('li');
-      const place = element('b', rank + '위');
-      const medal = ['🥇','🥈','🥉'][rank-1];
-      if (medal) {
-        const icon = element('span', medal);
-        icon.setAttribute('aria-hidden', 'true');
-        place.prepend(icon);
+      if (row.timeMs != null) {
+        if (!i || rows[i-1].timeMs !== row.timeMs) rank = i + 1;
+        const place = element('b', rank + '위');
+        const medal = ['🥇','🥈','🥉'][rank-1];
+        if (medal) {
+          const icon = element('span', medal);
+          icon.setAttribute('aria-hidden', 'true');
+          place.prepend(icon);
+        }
+        place.append(element('small', seconds(row.timeMs)));
+        item.append(place);
       }
-      place.append(element('small', seconds(row.timeMs)));
       const player = element('strong', row.name);
       if (row.mine) item.className = 'mine';
-      item.append(place, player, element('span', row.message || '—'));
+      item.append(player, element('span', row.message || '—'));
       list.append(item);
     });
     list.scrollTop = 0;
