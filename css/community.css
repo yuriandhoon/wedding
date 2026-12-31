@@ -1,7 +1,9 @@
 #rankings {
   width: 68%;
-  min-height: 11cqw;
   margin-top: 2.7cqw;
+}
+#rankings, #back-to-cover {
+  min-height: 11cqw;
   border: 1.5px solid #bf4b49;
   border-radius: 100px;
   color: #a23d3b;
@@ -13,7 +15,18 @@
   font-weight: 700;
   color: #973f40;
 }
-#record { font-size: 4.1cqw; margin-bottom: 1cqw; }
+.end-actions {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 2cqw;
+  width: 68%;
+  margin-bottom: 1cqw;
+}
+#record {
+  width: 100%;
+  padding: 0 1cqw;
+  font-size: 4.1cqw;
+}
 .community {
   width: min(92vw, 440px);
   max-width: none;

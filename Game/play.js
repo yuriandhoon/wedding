@@ -61,6 +61,7 @@ function showCover(over=false){
   g={state:over?'over':'intro',t:0};
   screen('cover');
   if(over)sound.play('lost');
+  el('title').classList.toggle('retry-title',over);
   el('title').textContent=over?'아쉬워요!':'결혼합니다';
   el('hint').textContent=over?stage+'\n하트를 모두 썼어요. 다시 도전해 볼까요?':
     `${runner.name}부터 ${waiting.name}까지 길을 그려 주세요.\n손을 떼면 ${runner.subject} 달려가요!`;
@@ -110,6 +111,10 @@ function startLevel(index){
   paint(g);
 }
 el('start').onclick=newGame;
+el('back-to-cover').onclick=()=>{
+  showCover();
+  el('start').focus();
+};
 el('ranking').onclose=()=>{if(playable)showCover();};
 function coord(e){
   const box=board.getBoundingClientRect();

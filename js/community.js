@@ -4,10 +4,13 @@ const form = letter.querySelector('form');
 const { nickname, message } = form.elements;
 const submit = form.querySelector('button');
 const result = document.getElementById('result');
-const backend = () => import('./firebase.js?v=4');
+const backend = () => import('./firebase.js?v=5');
 const seconds = ms => (Math.round(ms / 10) / 100).toFixed(2) + '초';
 const status = dialog => dialog.querySelector('[role=status]');
-let timeMs, pending, saving = false;
+let timeMs, pending, letterRows, saving = false;
+
+// Warm up Firebase without reading the guestbook or blocking the game.
+backend().then(api => api.session()).catch(error => console.warn('Firebase 준비 실패', error));
 
 for (const dialog of [letter, ranking]) {
   dialog.querySelector('.close').onclick = () => dialog.close();
@@ -58,6 +61,7 @@ function openLetter() {
   form.hidden = true;
   document.getElementById('letter-result').textContent = result.textContent;
   populate(letter, pending || fetchResult(), rows => {
+    letterRows = rows;
     const mine = rows.find(row => row.mine);
     nickname.value = mine?.name || '';
     nickname.readOnly = !!mine;
@@ -85,9 +89,12 @@ form.onsubmit = async event => {
   saving = close.disabled = submit.disabled = true;
   status(letter).textContent = '저장 중…';
   try {
-    await (await backend()).save({ name, message: text, timeMs });
+    const saved = await (await backend()).save({ name, message: text, timeMs });
     letter.close();
-    openRanking(true);
+    const rows = letterRows.filter(row => !row.mine);
+    rows.push(saved);
+    rows.sort((a, b) => a.timeMs - b.timeMs);
+    openRanking(rows);
   } catch (error) {
     console.warn(error);
     status(letter).textContent = '저장하지 못했어요. 잠시 후 다시 시도해 주세요.';
@@ -102,12 +109,12 @@ function element(tag, text) {
   return node;
 }
 
-function openRanking(saved = false) {
+function openRanking(savedRows) {
   if (!ranking.open) ranking.showModal();
   const list = ranking.querySelector('ol');
   list.replaceChildren();
-  populate(ranking, load(), rows => {
-    if (saved) status(ranking).textContent = '저장했어요. 개인 최고 기록을 표시해요.';
+  populate(ranking, savedRows ?? load(), rows => {
+    if (savedRows) status(ranking).textContent = '저장했어요. 개인 최고 기록을 표시해요.';
     if (!rows.length) status(ranking).textContent = '첫 번째 완주의 주인공이 되어 보세요!';
     let rank;
     rows.forEach((row, i) => {
@@ -127,7 +134,7 @@ function openRanking(saved = false) {
       list.append(item);
     });
     list.scrollTop = 0;
-    if (saved) list.querySelector('.mine')?.scrollIntoView({ block: 'nearest' });
+    if (savedRows) list.querySelector('.mine')?.scrollIntoView({ block: 'nearest' });
   });
 }
 document.getElementById('rankings').onclick = () => openRanking();

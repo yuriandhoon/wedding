@@ -336,6 +336,10 @@ h1 img {
   letter-spacing: -.045em;
 }
 
+#title:not(.retry-title) {
+  font-size: calc(9.3cqw - 2pt);
+}
+
 #title:before,#title:after {
   content: "";
   width: 3.2cqw;

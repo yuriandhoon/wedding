@@ -40,7 +40,7 @@ async function entries(board, field) {
   return rows;
 }
 
-async function session() {
+export async function session() {
   const { getAuth, signInAnonymously } = await import(
     "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"
   );
@@ -63,7 +63,7 @@ export async function save({ name, message, timeMs }) {
   const user = auth.currentUser || (await signInAnonymously(auth)).user;
   const score = doc(db, 'rankings', user.uid);
   const note = doc(db, 'guestbook', user.uid);
-  await runTransaction(db, async transaction => {
+  return runTransaction(db, async transaction => {
     const best = (await transaction.get(score)).data();
     const previous = (await transaction.get(note)).data();
     const owner = best?.name || previous?.name || name;
@@ -75,5 +75,11 @@ export async function save({ name, message, timeMs }) {
     if (!best || timeMs < best.timeMs) {
       transaction.set(score, { name: owner, timeMs, createdAt });
     }
+    return {
+      mine: true,
+      name: owner,
+      timeMs: Math.min(timeMs, best?.timeMs ?? timeMs),
+      message: message || previous?.message || ''
+    };
   });
 }
