@@ -44,6 +44,20 @@ function drawBackground(v){
  use(background);
 
  pic('field',204,266,408,532,v.mirror)
+ // Keep the timer clear of the two buds at the top of either field orientation.
+ const grass=document.createElement('canvas')
+ grass.width=144;grass.height=72
+ const patch=grass.getContext('2d')
+ patch.drawImage(background,336,64,144,72,0,0,144,72)
+ patch.globalCompositeOperation='destination-in'
+ patch.translate(72,10)
+ patch.scale(72,54)
+ const fade=patch.createRadialGradient(0,0,0,0,0,1)
+ fade.addColorStop(.7,'#000')
+ fade.addColorStop(1,'transparent')
+ patch.fillStyle=fade
+ patch.fillRect(-1,-1,2,2)
+ q.drawImage(grass,168,0,72,36)
  if(v.arch)pic('arch',...v.arch)
  for(let [key,x,y,w] of v.props){
   let h=A[key].height*w/A[key].width

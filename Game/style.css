@@ -136,6 +136,17 @@ h1 img {
   cursor: crosshair;
 }
 
+#timer {
+  position: absolute;
+  top: 3cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  color: #94573b;
+  font: 700 6.65cqw/1 GardenInk, serif;
+  text-shadow: 0 1px 4px #fff9eb, 0 0 6px #fff9eb;
+}
+
 #board {
   display: block;
   width: 100%;

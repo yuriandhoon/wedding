@@ -1,7 +1,8 @@
 'use strict';
 
 const message=el('message');
-const maxLives=3;
+const maxLives=5;
+const timer=el('timer');
 let lastTick=0, pointer=null, playable=false;
 let lives=maxLives, g={};
 
@@ -35,7 +36,8 @@ function release(){
 function hearts(id){
   const row=el(id);
   if(!row.children.length){
-    for(let i=0;i<maxLives;i++)row.append(A.heart.cloneNode());
+    const count=id==='cover-hearts'?3:maxLives;
+    for(let i=0;i<count;i++)row.append(A.heart.cloneNode());
   }
   [...row.children].forEach((img,i)=>{
     img.alt='';
@@ -68,10 +70,18 @@ function showCover(over=false){
   hearts('cover-hearts');
   coverArt(0,over);
 }
-let startedAt;
+let startedAt, displayedSeconds;
+function showTime(ms){
+  const seconds=floor(ms/1000);
+  if(seconds!==displayedSeconds){
+    displayedSeconds=seconds;
+    timer.textContent=seconds;
+  }
+}
 function newGame(){
   if(!playable)return;
   startedAt=performance.now();
+  showTime(0);
   lives=maxLives;
   startLevel(0);
 }
@@ -186,6 +196,7 @@ function retryButtons(){
 function win(){
   if(g.index===LEVELS.length-1){
     const timeMs=Math.round(performance.now()-startedAt);
+    showTime(timeMs);
     document.dispatchEvent(new CustomEvent('finish',{detail:timeMs}));
   }
   setMode('won');
@@ -234,6 +245,9 @@ function tick(now){
       g.t+=dt;
       coverArt(g.t,g.state==='over');
     }else{
+      if(lives && g.state!=='end' && !(g.state==='won' && g.index===LEVELS.length-1)){
+        showTime(performance.now()-startedAt);
+      }
       advance(dt);
       if(g.state!=='over')paint(g);
     }
