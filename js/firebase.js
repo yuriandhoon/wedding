@@ -70,21 +70,24 @@ export async function save({ name, message, timeMs }) {
   return runTransaction(db, async transaction => {
     const best = (await transaction.get(score)).data();
     const previous = (await transaction.get(note)).data();
-    const owner = best?.name || previous?.name || name;
-    const createdAt = serverTimestamp();
-    if (message && message !== previous?.message) {
-      if (previous) transaction.update(note, { message });
-      else transaction.set(note, { name: owner, message, createdAt });
+    const now = serverTimestamp();
+    const text = message || previous?.message || '';
+    if (!previous && text) {
+      transaction.set(note, { name, message: text, createdAt: now });
+    } else if (previous && (name !== previous.name || text !== previous.message)) {
+      const history = doc(collection(note, 'history'));
+      transaction.set(history, {
+        name: previous.name, message: previous.message, archivedAt: now
+      });
+      transaction.update(note, { name, message: text, updatedAt: now, historyId: history.id });
     }
+
     const improved = timeMs != null && (!best || timeMs < best.timeMs);
     if (improved) {
-      transaction.set(score, { name: owner, timeMs, createdAt });
+      transaction.set(score, { name, timeMs, createdAt: now });
+    } else if (best && name !== best.name) {
+      transaction.update(score, { name });
     }
-    return {
-      mine: true,
-      name: owner,
-      timeMs: improved ? timeMs : best?.timeMs,
-      message: message || previous?.message || ''
-    };
+    return { mine: true, name, timeMs: improved ? timeMs : best?.timeMs, message: text };
   });
 }

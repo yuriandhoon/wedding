@@ -85,7 +85,6 @@
   user-select: text;
   resize: vertical;
 }
-.community input:read-only { background: #f3eadf; }
 .community :is(input,textarea):focus { outline: 2px solid #c77d8b; }
 .community .primary {
   width: 100%;

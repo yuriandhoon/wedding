@@ -4,7 +4,7 @@ const form = letter.querySelector('form');
 const { nickname, message } = form.elements;
 const submit = form.querySelector('button');
 const result = document.getElementById('result');
-const backend = () => import('./firebase.js?v=6');
+const backend = () => import('./firebase.js?v=7');
 const seconds = ms => (Math.round(ms / 10) / 100).toFixed(2) + '초';
 const status = dialog => dialog.querySelector('[role=status]');
 const writeNote = document.getElementById('write-note');
@@ -70,7 +70,6 @@ function openLetter() {
     letterRows = rows;
     const mine = rows.find(row => row.mine);
     nickname.value = mine?.name || '';
-    nickname.readOnly = !!mine;
     message.value = mine?.message || '';
     message.required = noteOnly || !!mine?.message;
     submit.textContent = mine?.message ? '수정하기' : '마음 전하기';
@@ -91,11 +90,11 @@ form.onsubmit = async event => {
     status(letter).textContent = !name ? '이름을 입력해 주세요.' : '축하의 글을 입력해 주세요.';
     return;
   }
-  if (!nickname.readOnly && name.length > nickname.maxLength) {
+  if (name.length > nickname.maxLength) {
     status(letter).textContent = `이름은 최대 ${nickname.maxLength}자까지 입력할 수 있어요.`;
     return;
   }
-  if (text.length > message.maxLength && (letterTime == null || text !== letterRows.find(row => row.mine)?.message)) {
+  if (text.length > message.maxLength) {
     status(letter).textContent = `축하의 글을 ${message.maxLength}자 이내로 줄여 주세요.`;
     return;
   }
@@ -111,6 +110,7 @@ form.onsubmit = async event => {
     if (index < 0) rows.push(saved);
     else rows[index] = saved;
     rows.sort((a, b) => (a.timeMs ?? Infinity) - (b.timeMs ?? Infinity));
+    if (pending) pending = Promise.resolve(rows);
     openRanking(rows);
   } catch (error) {
     console.warn(error);

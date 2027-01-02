@@ -1,44 +1,72 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function validEntry(id, otherCollection) {
+    function owner(id) {
+      return request.auth != null && request.auth.uid == id;
+    }
+
+    function validName(id, otherCollection) {
       let other = /databases/$(database)/documents/$(otherCollection)/$(id);
-      let d = request.resource.data;
-      return request.auth != null
-        && request.auth.uid == id
-        && d.name is string
-        && d.name.size() >= 1
-        // Existing names are read-only and shared between scores and notes.
-        && (d.name.size() <= 10
-          || (request.method == 'update' && d.name == resource.data.name)
-          || (request.method == 'create' && exists(other) && d.name == get(other).data.name))
-        && d.createdAt == request.time;
+      let name = request.resource.data.name;
+      return owner(id) && name is string && name.size() >= 1 && name.size() <= 10
+        && (!existsAfter(other) || getAfter(other).data.name == name);
     }
 
     match /guestbook/{id} {
-      allow update: if request.auth != null && request.auth.uid == id
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["message"])
-        && request.resource.data.message is string
-        && request.resource.data.message.size() >= 1
-        && request.resource.data.message.size() <= 200;
+      function validNote() {
+        let d = request.resource.data;
+        return validName(id, 'rankings') && d.message is string
+          && d.message.size() >= 1 && d.message.size() <= 200;
+      }
+
+      function archived(historyId) {
+        let path = /databases/$(database)/documents/guestbook/$(id)/history/$(historyId);
+        return !exists(path) && existsAfter(path);
+      }
+
       allow list: if request.query.limit <= 20;
-      allow get: if request.auth != null && request.auth.uid == id;
-      allow create: if validEntry(id, 'rankings')
+      allow get: if owner(id);
+      allow create: if validNote()
         && request.resource.data.keys().hasOnly(['name','message','createdAt'])
-        && request.resource.data.message is string
-        && request.resource.data.message.size() >= 1
-        && request.resource.data.message.size() <= 200;
+        && request.resource.data.createdAt == request.time;
+      allow update: if validNote()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','message','updatedAt','historyId'])
+        && (request.resource.data.name != resource.data.name || request.resource.data.message != resource.data.message)
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.historyId.matches('^[a-zA-Z0-9]{20}$')
+        && archived(request.resource.data.historyId);
+
+      match /history/{historyId} {
+        function validArchive() {
+          let note = /databases/$(database)/documents/guestbook/$(id);
+          let before = get(note).data;
+          let after = getAfter(note).data;
+          let d = request.resource.data;
+          return after.historyId == historyId && after.updatedAt == request.time
+            && (before.name != after.name || before.message != after.message)
+            && d.keys().hasOnly(['name','message','archivedAt'])
+            && d.name == before.name && d.message == before.message
+            && d.archivedAt == request.time;
+        }
+        allow create: if owner(id) && validArchive();
+      }
     }
 
     match /rankings/{id} {
+      function validScore() {
+        let d = request.resource.data;
+        return validName(id, 'guestbook')
+          && d.keys().hasOnly(['name','timeMs','createdAt'])
+          && d.timeMs is int && d.timeMs > 0;
+      }
+
       allow list: if request.query.limit <= 20;
-      allow get: if request.auth != null && request.auth.uid == id;
-      allow create, update: if validEntry(id, 'guestbook')
-        && request.resource.data.keys().hasOnly(['name','timeMs','createdAt'])
-        && request.resource.data.timeMs is int
-        && request.resource.data.timeMs > 0
-        && (request.method == 'create' || (request.resource.data.name == resource.data.name
-          && request.resource.data.timeMs < resource.data.timeMs));
+      allow get: if owner(id);
+      allow create: if validScore() && request.resource.data.createdAt == request.time;
+      allow update: if validScore()
+        && (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+          || (request.resource.data.timeMs < resource.data.timeMs
+            && request.resource.data.createdAt == request.time));
     }
   }
 }
