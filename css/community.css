@@ -101,15 +101,15 @@
 #ranking ol { overflow-y: auto; margin: 0; padding: 0; }
 #ranking li, .columns {
   display: grid;
-  grid-template-columns: 26fr 22fr 52fr;
+  grid-template-columns: 24.25fr 22fr 53.75fr;
   align-items: center;
   gap: 7px;
-  padding: 10px 6px;
+  padding: 9px 6px;
   border-bottom: 1px solid #efdecb;
   overflow-wrap: anywhere;
 }
 .columns { padding-block: 12px; font-size: 12px; color: #91524c; border-color: #deb598; }
-#ranking .columns span:nth-child(-n+2), #ranking li > :is(b,strong) { text-align: center; }
+#ranking .columns span, #ranking li > :is(b,strong) { text-align: center; }
 #ranking b { font-size: 17px; line-height: 1.35; }
 #ranking b span { font-size: 22px; vertical-align: middle; }
 #ranking small {
