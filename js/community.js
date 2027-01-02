@@ -91,6 +91,14 @@ form.onsubmit = async event => {
     status(letter).textContent = !name ? '이름을 입력해 주세요.' : '축하의 글을 입력해 주세요.';
     return;
   }
+  if (!nickname.readOnly && name.length > nickname.maxLength) {
+    status(letter).textContent = `이름은 최대 ${nickname.maxLength}자까지 입력할 수 있어요.`;
+    return;
+  }
+  if (text.length > message.maxLength && (letterTime == null || text !== letterRows.find(row => row.mine)?.message)) {
+    status(letter).textContent = `축하의 글을 ${message.maxLength}자 이내로 줄여 주세요.`;
+    return;
+  }
   if (saving) return;
   const close = letter.querySelector('.close');
   saving = close.disabled = submit.disabled = true;
@@ -131,20 +139,17 @@ function openRanking(savedRows) {
     let rank;
     rows.forEach((row, i) => {
       const item = document.createElement('li');
+      const author = document.createElement('div');
+      author.append(element('strong', row.name));
       if (row.timeMs != null) {
         if (!i || rows[i-1].timeMs !== row.timeMs) rank = i + 1;
-        const place = element('b', rank + '위');
+        const place = element('b', rank + '위 · ' + seconds(row.timeMs));
         const medal = ['🥇','🥈','🥉'][rank-1];
-        if (medal) {
-          const icon = element('span', medal);
-          place.prepend(icon);
-        }
-        place.append(element('small', seconds(row.timeMs)));
-        item.append(place);
+        if (medal) place.prepend(element('span', medal));
+        author.append(place);
       }
-      const player = element('strong', row.name);
       if (row.mine) item.className = 'mine';
-      item.append(player, element('span', row.message || '—'));
+      item.append(author, element('p', row.message || '—'));
       list.append(item);
     });
     list.scrollTop = 0;

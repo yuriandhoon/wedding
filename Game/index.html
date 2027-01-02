@@ -8,8 +8,8 @@
 <title>결혼합니다 · 유리와 지훈</title>
 <link rel="icon" href="art/blossom.webp">
 <link rel="stylesheet" href="style.css?v=game9">
-<link rel="stylesheet" href="../css/community.css?v=game8">
-<script type="module" src="../js/community.js?v=game8"></script>
+<link rel="stylesheet" href="../css/community.css?v=game9">
+<script type="module" src="../js/community.js?v=game9"></script>
 </head>
 <body>
 <main id="game">
@@ -62,8 +62,8 @@
   <h2>방명록 남기기</h2>
   <div id="letter-result"></div>
   <form>
-    <label>이름<input name="nickname" maxlength="20" required placeholder="이름을 입력해 주세요"></label>
-    <label>축하의 글<textarea name="message" rows="4" maxlength="300" placeholder="두 사람에게 축하의 마음을 전해 주세요"></textarea></label>
+    <label>이름 (최대 10자)<input name="nickname" maxlength="10" required placeholder="이름을 입력해 주세요"></label>
+    <label>축하의 글 (최대 200자)<textarea name="message" rows="4" maxlength="200" placeholder="두 사람에게 축하의 마음을 전해 주세요"></textarea></label>
     <button class="primary" type="submit">마음 전하기</button>
   </form>
   <div role="status"></div>
@@ -74,8 +74,7 @@
   <h2>방명록</h2>
   <div role="status"></div>
   <button class="retry" hidden>다시 불러오기</button>
-  <div class="columns"><span>순위·기록</span><span>이름</span><span>축하의 글</span></div>
-  <ol tabindex="0"></ol>
+  <ol tabindex="0" aria-label="방명록 목록"></ol>
   <button id="write-note" type="button" disabled>방명록 남기기</button>
 </dialog>
 <!-- 설정 → 게임 규칙 → 화면 → 음향 → 입력 및 진행 순으로 불러옵니다. -->

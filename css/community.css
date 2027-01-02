@@ -97,42 +97,62 @@
   text-align: center;
   color: #93423e;
 }
-#ranking[open] { display: flex; flex-direction: column; padding-inline: 12px; }
-#ranking ol { overflow-y: auto; margin: 0; padding: 0; }
-#ranking li, .columns {
-  display: grid;
-  grid-template-columns: 24.25fr 22fr 53.75fr;
-  align-items: center;
-  column-gap: 6px;
-  padding: 7px 6px;
-  border-bottom: 1px solid #efdecb;
+#ranking[open] {
+  display: flex;
+  flex-direction: column;
+  padding: 19px 19px 18px;
+}
+#ranking h2 { margin-bottom: 7px; }
+#ranking ol {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  border-bottom: 1px solid #e7d3c3;
+}
+#ranking li {
+  padding: 12px 0;
   overflow-wrap: anywhere;
 }
-.columns { padding-block: 10px; font-size: 11pt; color: #91524c; border-color: #deb598; }
-#ranking .columns > :first-child { min-width: 0; white-space: nowrap; }
-#ranking .columns span, #ranking li > :is(b,strong) { text-align: center; }
-#ranking b { font-size: 17px; line-height: 1.35; }
-#ranking b span { font-size: 22px; vertical-align: middle; }
-#ranking small {
-  display: block;
-  font-size: 13px;
-  color: #924948;
-  font-variant-numeric: tabular-nums;
+#ranking li + li { border-top: 1px dashed #e1cbb8; }
+#ranking li > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
 }
-#ranking strong { font-size: 15px; }
-#ranking li > span { white-space: pre-wrap; font-size: 14px; }
+#ranking strong { font-size: 16px; }
+#ranking b {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: #f7e7dc;
+  color: #885044;
+  font: 500 12px/22px var(--ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#ranking b span { font-size: 16px; line-height: 1; }
+#ranking p {
+  margin: 5px 0 0;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  font-size: 14px;
+  line-height: 1.65;
+}
 #write-note {
-  align-self: flex-end;
+  align-self: center;
   flex-shrink: 0;
-  margin-top: 14px;
   min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid #c9c5bf;
-  border-radius: 8px;
-  background: #fff;
-  color: #444;
+  padding: 0 28px;
+  border-radius: 22px;
+  background: #925749;
+  color: #fffaf1;
   font-size: 14px;
   font-weight: 500;
 }
 #write-note:disabled { opacity: .6; }
-#ranking li > strong:first-child { grid-column: 2; }
