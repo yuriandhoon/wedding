@@ -103,12 +103,13 @@
   display: grid;
   grid-template-columns: 24.25fr 22fr 53.75fr;
   align-items: center;
-  gap: 7px;
-  padding: 9px 6px;
+  column-gap: 6px;
+  padding: 7px 6px;
   border-bottom: 1px solid #efdecb;
   overflow-wrap: anywhere;
 }
-.columns { padding-block: 12px; font-size: 12px; color: #91524c; border-color: #deb598; }
+.columns { padding-block: 10px; font-size: 11pt; color: #91524c; border-color: #deb598; }
+#ranking .columns > :first-child { min-width: 0; white-space: nowrap; }
 #ranking .columns span, #ranking li > :is(b,strong) { text-align: center; }
 #ranking b { font-size: 17px; line-height: 1.35; }
 #ranking b span { font-size: 22px; vertical-align: middle; }
