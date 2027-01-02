@@ -14,6 +14,11 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;          background: #f0eae8;
   color: var(--ink);  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
