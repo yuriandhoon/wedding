@@ -113,7 +113,7 @@
   border-bottom: 1px solid #e7d3c3;
 }
 #ranking li {
-  padding: 12px 0;
+  padding: 10px 0;
   overflow-wrap: anywhere;
 }
 #ranking li + li { border-top: 1px dashed #e1cbb8; }
@@ -138,11 +138,11 @@
 }
 #ranking b span { font-size: 16px; line-height: 1; }
 #ranking p {
-  margin: 5px 0 0;
+  margin: 4px 0 0;
   white-space: pre-wrap;
   word-break: keep-all;
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 #write-note {
   align-self: center;
